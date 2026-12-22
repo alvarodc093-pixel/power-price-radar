@@ -6,14 +6,21 @@ Método:
        ha visto, con su invierno eólico y su primavera solar.
     2. El candidato se elige con validación cruzada temporal dentro del
        train; el test solo se usa una vez, para el informe final.
-    3. El intervalo del 90 % es conformal y distinto para cada hora: el
+    3. Calibración y test se recorren mes a mes («walk-forward»): cada mes se
+       predice con un modelo entrenado con todo lo anterior a ese mes. Es
+       exactamente lo que ocurre en producción, donde el workflow mensual
+       reentrena con los datos nuevos. Un modelo congelado en junio de 2025
+       no podría seguir la subida del gas del segundo semestre de 2026.
+    4. El intervalo del 90 % es conformal y distinto para cada hora: el
        cuantil de los errores absolutos de esa hora en la calibración. A
        mediodía, cuando el sol puede hundir el precio a cero, el error es
        mucho mayor que de madrugada.
 
-El objetivo es el precio en €/MWh tal cual: desde 2024 hay horas a precio
-negativo y una transformación logarítmica no las admite. El error se mide
-en €/MWh (MAE), que es la unidad en la que se compra la energía.
+Los modelos aprenden la variación respecto al precio de hoy a esa hora, no
+el precio absoluto: así no necesitan extrapolar cuando el nivel de precios
+sale del rango del entrenamiento (los árboles no saben hacerlo), y se
+concentran en lo que cambia de un día a otro (viento, sol, calendario).
+El error se mide en €/MWh (MAE), la unidad en la que se compra la energía.
 
 Candidatos:
     - «Igual que hoy»: el precio de mañana a cada hora es el de hoy a esa hora.
@@ -147,6 +154,30 @@ class Persistencia(BaseEstimator, RegressorMixin):
         return x[self.columna].fillna(self.respaldo_).to_numpy(dtype=float)
 
 
+class SobreHoy(BaseEstimator, RegressorMixin):
+    """Aprende `precio − precio de hoy` y lo devuelve sumado al precio de hoy.
+
+    Si falta el precio de hoy (no ocurre en producción: la subasta de hoy ya
+    está publicada) se usa la mediana del entrenamiento como referencia.
+    """
+
+    referencia = "precio_1d"
+
+    def __init__(self, estimador: BaseEstimator) -> None:
+        self.estimador = estimador
+
+    def _ref(self, x: pd.DataFrame) -> np.ndarray:
+        return x[self.referencia].fillna(self.respaldo_).to_numpy(dtype=float)
+
+    def fit(self, x: pd.DataFrame, y: np.ndarray) -> SobreHoy:
+        self.respaldo_ = float(np.median(y))
+        self.estimador_ = clone(self.estimador).fit(x, np.asarray(y) - self._ref(x))
+        return self
+
+    def predict(self, x: pd.DataFrame) -> np.ndarray:
+        return self._ref(x) + self.estimador_.predict(x)
+
+
 def _ridge() -> Pipeline:
     numericas = [v for v in VARIABLES if v != "hora"]
     pre = ColumnTransformer(
@@ -190,8 +221,8 @@ def candidatos() -> dict[str, BaseEstimator]:
     return {
         "igual_que_hoy": Persistencia("precio_1d"),
         "igual_que_hace_7_dias": Persistencia("precio_7d"),
-        "ridge": _ridge(),
-        "gradient_boosting": _boosting(),
+        "ridge": SobreHoy(_ridge()),
+        "gradient_boosting": SobreHoy(_boosting()),
     }
 
 
@@ -229,6 +260,26 @@ def validacion_cruzada(
             mae = mean_absolute_error(y[i_va], ajustado.predict(x.iloc[i_va]))
             filas.append({"pliegue": pliegue, "modelo": nombre, "mae": round(mae, 3)})
     return pd.DataFrame(filas)
+
+
+def mes_a_mes(
+    df: pd.DataFrame, desde: str, hasta: str | None, modelo: BaseEstimator
+) -> np.ndarray:
+    """Predicciones «walk-forward»: cada mes con lo aprendido hasta el mes anterior."""
+    ordenado = df.sort_values(["fecha", "hora"]).reset_index(drop=True)
+    tramo = (ordenado["fecha"] >= desde) & (
+        True if hasta is None else ordenado["fecha"] < hasta
+    )
+    pred = np.full(int(tramo.sum()), np.nan)
+    meses = ordenado.loc[tramo, "fecha"].str[:7].to_numpy()
+    for mes in np.unique(meses):
+        historia = ordenado[ordenado["fecha"] < f"{mes}-01"]
+        ajustado = clone(modelo).fit(
+            historia[VARIABLES], historia["precio"].to_numpy(float)
+        )
+        bloque = ordenado.loc[tramo][meses == mes]
+        pred[meses == mes] = ajustado.predict(bloque[VARIABLES])
+    return pred
 
 
 def cuantil_conformal(residuos: np.ndarray, confianza: float = CONFIANZA) -> float:
@@ -304,11 +355,13 @@ def entrenar(df: pd.DataFrame, con_importancias: bool = True) -> Resultado:
     cv = validacion_cruzada(modelos, x_tr, y_tr)
     nombre = cv.groupby("modelo")["mae"].mean().idxmin()
 
-    ajustados = {n: clone(m).fit(x_tr, y_tr) for n, m in modelos.items()}
-    elegido = ajustados[nombre]
-    q90 = cuantiles_por_hora(calib["hora"].to_numpy(), y_ca - elegido.predict(x_ca))
+    # Cada candidato se evalúa como funcionaría en producción: reentrenado
+    # cada mes con todo lo anterior.
+    pred_ca = mes_a_mes(df, CALIB_DESDE, TEST_DESDE, modelos[nombre])
+    q90 = cuantiles_por_hora(calib["hora"].to_numpy(), y_ca - pred_ca)
+    pred_todos = {n: mes_a_mes(df, TEST_DESDE, None, m) for n, m in modelos.items()}
 
-    pred_te = elegido.predict(x_te)
+    pred_te = pred_todos[nombre]
     ancho = np.asarray(q90)[test["hora"].to_numpy()]
     test_m: dict[str, Any] = metricas(y_te, pred_te)
     test_m["cobertura_90"] = round(float((np.abs(y_te - pred_te) <= ancho).mean()), 4)
@@ -320,9 +373,14 @@ def entrenar(df: pd.DataFrame, con_importancias: bool = True) -> Resultado:
     predicciones["prediccion"] = pred_te.round(2)
     predicciones["inferior"] = (pred_te - ancho).round(2)
     predicciones["superior"] = (pred_te + ancho).round(2)
-    for n, m in ajustados.items():
+    for n, p in pred_todos.items():
         if n != nombre:
-            predicciones[f"pred_{n}"] = m.predict(x_te).round(2)
+            predicciones[f"pred_{n}"] = p.round(2)
+
+    # Modelo con el que empezó el test, para medir importancias fuera de muestra.
+    elegido = clone(modelos[nombre]).fit(
+        pd.concat([x_tr, x_ca]), np.concatenate([y_tr, y_ca])
+    )
 
     return Resultado(
         nombre=nombre,
@@ -330,9 +388,7 @@ def entrenar(df: pd.DataFrame, con_importancias: bool = True) -> Resultado:
         cv=cv,
         q90_hora=q90,
         test=test_m,
-        test_candidatos={
-            n: metricas(y_te, m.predict(x_te)) for n, m in ajustados.items()
-        },
+        test_candidatos={n: metricas(y_te, p) for n, p in pred_todos.items()},
         predicciones=predicciones,
         importancias=importancias(elegido, x_te, y_te)
         if con_importancias
@@ -360,12 +416,18 @@ def modelo_produccion(df: pd.DataFrame, nombre: str) -> BaseEstimator:
 def a_json(modelo: BaseEstimator, q90_hora: list[float]) -> dict[str, Any]:
     """Modelo serializado para evaluarlo en TypeScript sin dependencias.
 
-    Del gradient boosting se guardan los árboles como listas paralelas
+    Si el modelo aprende la variación sobre hoy, `relativo_a` dice qué
+    columna hay que sumar a la salida. Del gradient boosting se guardan los árboles como listas paralelas
     (variable, umbral, hijos, valor y a qué lado van los NaN); de Ridge, los
     coeficientes con la imputación, el escalado y el one-hot de la hora; de
     las persistencias, la columna que copian.
     """
     base: dict[str, Any] = {"variables": VARIABLES, "q90_hora": q90_hora}
+    if isinstance(modelo, SobreHoy):
+        return a_json(modelo.estimador_, q90_hora) | {
+            "relativo_a": modelo.referencia,
+            "respaldo_ref": modelo.respaldo_,
+        }
     if isinstance(modelo, Persistencia):
         return base | {
             "tipo": "persistencia",
@@ -419,6 +481,10 @@ def predecir_json(m: dict[str, Any], fila: dict[str, float | None]) -> float:
         v = fila.get(col)
         return float("nan") if v is None else float(v)
 
+    if "relativo_a" in m:
+        ref = valor(m["relativo_a"])
+        base = {k: v for k, v in m.items() if k != "relativo_a"}
+        return (m["respaldo_ref"] if np.isnan(ref) else ref) + predecir_json(base, fila)
     if m["tipo"] == "persistencia":
         v = valor(m["columna"])
         return m["respaldo"] if np.isnan(v) else v

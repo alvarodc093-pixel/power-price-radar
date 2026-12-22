@@ -82,7 +82,7 @@ def test_el_json_reproduce_cada_candidato(dataset, nombre) -> None:
     train, _, test = modelo.particion(dataset)
     ajustado = modelo.candidatos()[nombre]
     if nombre == "gradient_boosting":
-        ajustado.set_params(max_iter=60)
+        ajustado.set_params(estimador__max_iter=60)
     ajustado.fit(train[modelo.VARIABLES], train["precio"].to_numpy())
     exportado = modelo.a_json(ajustado, [1.0] * 24)
     muestra = test[modelo.VARIABLES].head(50).copy()
@@ -91,6 +91,32 @@ def test_el_json_reproduce_cada_candidato(dataset, nombre) -> None:
     filas = muestra.astype(object).where(muestra.notna(), None).to_dict("records")
     obtenido = [modelo.predecir_json(exportado, f) for f in filas]
     assert obtenido == pytest.approx(esperado, abs=1e-3)
+
+
+def test_sobre_hoy_suma_la_variacion() -> None:
+    x = pd.DataFrame({"precio_1d": [10.0, 20.0, np.nan], "hora": [0, 1, 2]})
+    y = np.array([15.0, 25.0, 30.0])
+    m = modelo.SobreHoy(modelo.Persistencia("hora")).fit(x.head(2), y[:2])
+    # La variación «aprendida» es la columna hora: se comprueba la suma.
+    assert m.predict(x.head(2)).tolist() == [10.0, 21.0]
+    assert m.predict(x)[2] == pytest.approx(m.respaldo_ + 2)
+
+
+def test_mes_a_mes_no_mira_al_futuro(dataset) -> None:
+    class Media(modelo.Persistencia):
+        def fit(self, x, y):
+            self.media_ = float(np.mean(y))
+            return self
+
+        def predict(self, x):
+            return np.full(len(x), self.media_)
+
+    pred = modelo.mes_a_mes(dataset, modelo.TEST_DESDE, None, Media("precio_1d"))
+    test = modelo.particion(dataset)[2]
+    assert len(pred) == len(test) and not np.isnan(pred).any()
+    enero = test["fecha"].str[:7] == test["fecha"].min()[:7]
+    previo = dataset[dataset["fecha"] < modelo.TEST_DESDE]["precio"].mean()
+    assert pred[enero.to_numpy()][0] == pytest.approx(previo)
 
 
 def test_a_json_rechaza_otros_modelos() -> None:
