@@ -369,15 +369,18 @@ def entrenar(df: pd.DataFrame, con_importancias: bool = True) -> Resultado:
     pred_te = pred_todos[nombre]
     ancho = np.asarray(q90)[test["hora"].to_numpy()]
     test_m: dict[str, Any] = metricas(y_te, pred_te)
-    test_m["cobertura_90"] = round(float((np.abs(y_te - pred_te) <= ancho).mean()), 4)
+    inferior, superior = (pred_te - ancho).round(2), (pred_te + ancho).round(2)
+    test_m["cobertura_90"] = round(
+        float(((y_te >= inferior) & (y_te <= superior)).mean()), 4
+    )
     test_m["mejora_vs_hoy"] = round(
         1 - test_m["mae"] / mean_absolute_error(y_te, x_te["precio_1d"].fillna(0)), 4
     )
 
     predicciones = test[["fecha", "hora", "precio"]].copy()
     predicciones["prediccion"] = pred_te.round(2)
-    predicciones["inferior"] = (pred_te - ancho).round(2)
-    predicciones["superior"] = (pred_te + ancho).round(2)
+    predicciones["inferior"] = inferior
+    predicciones["superior"] = superior
     for n, p in pred_todos.items():
         if n != nombre:
             predicciones[f"pred_{n}"] = p.round(2)
