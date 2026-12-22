@@ -44,12 +44,16 @@ def test_reintenta_los_5xx_y_devuelve_la_respuesta_buena() -> None:
     assert _cliente().get("https://x.test/a").text == "ok"
 
 
-@responses.activate
-def test_espera_el_429_y_reintenta() -> None:
-    responses.get("https://x.test/a", status=429, headers={"Retry-After": "3"})
-    responses.get("https://x.test/a", status=429)
-    responses.get("https://x.test/a", body="ok")
-    assert _cliente().get("https://x.test/a").text == "ok"
+def test_espera_el_429_sin_gastar_intentos(monkeypatch: pytest.MonkeyPatch) -> None:
+    esperas: list[float] = []
+    monkeypatch.setattr("radar.ingesta.http.time.sleep", esperas.append)
+    with responses.RequestsMock() as mock:
+        mock.get("https://x.test/a", status=429, headers={"Retry-After": "3"})
+        for _ in range(5):
+            mock.get("https://x.test/a", status=429)
+        mock.get("https://x.test/a", body="ok")
+        assert _cliente().get("https://x.test/a").text == "ok"
+    assert esperas == [3.0] + [65.0] * 5
 
 
 @responses.activate

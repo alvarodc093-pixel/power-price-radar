@@ -2,9 +2,10 @@
 
 Las cuatro fuentes son públicas y sin clave, pero tienen límites razonables:
 OMIE y MIBGAS sirven ficheros desde su web, REE pide no saturar su API y
-Open-Meteo pondera cada llamada por días y puntos pedidos. Un 429 se espera
-lo que diga `Retry-After`; los 5xx y los errores de red se reintentan con
-espera creciente antes de dar el dato por perdido.
+Open-Meteo pondera cada llamada por días y puntos pedidos y limita las
+llamadas por minuto. Un 429 se espera lo que diga `Retry-After` (o un minuto)
+sin gastar intentos; los 5xx y los errores de red se reintentan con espera
+creciente antes de dar el dato por perdido.
 """
 
 from __future__ import annotations
@@ -23,6 +24,8 @@ logger = logging.getLogger(__name__)
 INTENTOS = 4
 ESPERA_BASE_S = 2.0
 ESPERA_MAX_S = 600.0
+ESPERAS_429 = 8  # esperas por límite de peticiones, aparte de los intentos
+ESPERA_429_S = 65.0  # Open-Meteo cuenta por minuto: esperar uno entero basta
 
 
 class ErrorFuente(RuntimeError):
@@ -46,6 +49,7 @@ class ClienteHttp:
         """GET con reintentos; devuelve la respuesta si el código es < 400."""
         motivo = "sin detalle"
         intento = 0
+        esperas = 0
         while intento < INTENTOS:
             self._esperar_turno()
             try:
@@ -55,13 +59,13 @@ class ClienteHttp:
             else:
                 if resp.status_code < 400:
                     return resp
-                if resp.status_code == 429:
-                    espera = _espera_429(resp, intento)
+                if resp.status_code == 429 and esperas < ESPERAS_429:
+                    espera = _espera_429(resp)
                     logger.warning(
                         "Límite de peticiones en %s, espero %.0f s", url, espera
                     )
                     time.sleep(espera)
-                    intento += 1
+                    esperas += 1
                     continue
                 if resp.status_code < 500:
                     # Otro 4xx: la petición está mal y reintentar no lo arregla.
@@ -85,8 +89,8 @@ class ClienteHttp:
             self._ultima = time.monotonic()
 
 
-def _espera_429(resp: requests.Response, intento: int) -> float:
+def _espera_429(resp: requests.Response) -> float:
     valor = resp.headers.get("Retry-After", "").strip()
     if valor.isdigit():
         return min(float(valor), ESPERA_MAX_S)
-    return min(ESPERA_BASE_S * 2 ** (intento + 3), ESPERA_MAX_S)
+    return ESPERA_429_S

@@ -58,9 +58,10 @@ def ingerir(desde: date, hasta: date, fuentes: list[str]) -> None:
     if "gas" in fuentes:
         guardar(mibgas.gas(rapido, desde, hasta, cache / "mibgas"), "gas")
     if "meteo" in fuentes:
-        # El archivo de previsiones se pondera por días pedidos: un trimestre
-        # cada medio segundo deja muy por debajo del límite por minuto.
-        cliente_meteo = ClienteHttp(pausa_s=0.5, timeout_s=180)
+        # El archivo de previsiones pondera cada llamada por días y variables
+        # (un trimestre cuenta como unas 6) y admite 600 por minuto: con una
+        # llamada cada 1,5 s se queda en unas 260.
+        cliente_meteo = ClienteHttp(pausa_s=1.5, timeout_s=180)
         guardar(meteo.historico(cliente_meteo, desde, hasta, cache / "meteo"), "meteo")
 
 
