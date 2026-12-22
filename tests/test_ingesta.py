@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import json
 from datetime import date
 
 import pandas as pd
@@ -325,17 +326,45 @@ def test_parsear_meteo_en_utc() -> None:
     assert set(df["punto"]) == {PUNTOS[0].nombre}
 
 
+def _por_fechas(peticion):
+    """Respuesta del archivo con las horas del tramo pedido."""
+    from urllib.parse import parse_qs, urlparse
+
+    consulta = parse_qs(urlparse(peticion.url).query)
+    inicio = pd.Timestamp(consulta["start_date"][0])
+    fin = pd.Timestamp(consulta["end_date"][0])
+    horas = int((fin - inicio).days + 1) * 24
+    return 200, {}, json.dumps(_cuerpo_meteo(str(inicio.date()), horas))
+
+
+def test_trimestres_cubren_el_tramo() -> None:
+    assert meteo.trimestres(date(2025, 2, 10), date(2025, 7, 3)) == [
+        (date(2025, 2, 10), date(2025, 3, 31)),
+        (date(2025, 4, 1), date(2025, 6, 30)),
+        (date(2025, 7, 1), date(2025, 7, 3)),
+    ]
+
+
 @responses.activate
 def test_historico_usa_la_cache_de_anios_cerrados(tmp_path) -> None:
-    for inicio in ["2024-12-31", "2025-01-01"]:
-        for _ in PUNTOS:
-            responses.get(meteo.URL_HISTORICO, json=_cuerpo_meteo(inicio, 24))
+    responses.add_callback(responses.GET, meteo.URL_HISTORICO, callback=_por_fechas)
     df = meteo.historico(_cliente(), date(2024, 12, 31), date(2025, 1, 1), tmp_path)
     assert len(df) == 2 * 24 * len(PUNTOS)
+    assert not df.duplicated(["hora_utc", "punto"]).any()
     llamadas = len(responses.calls)
     meteo.historico(_cliente(), date(2024, 12, 31), date(2025, 1, 1), tmp_path)
     # El año cerrado sale de la caché; solo se vuelve a pedir el último.
     assert len(responses.calls) - llamadas == len(PUNTOS)
+
+
+@responses.activate
+def test_historico_pide_un_anio_por_trimestres(tmp_path) -> None:
+    responses.add_callback(responses.GET, meteo.URL_HISTORICO, callback=_por_fechas)
+    df = meteo.historico_punto(
+        _cliente(), PUNTOS[0], 2024, date(2024, 1, 1), date(2025, 1, 1), tmp_path
+    )
+    assert len(responses.calls) == 4
+    assert len(df) == 366 * 24
 
 
 @responses.activate

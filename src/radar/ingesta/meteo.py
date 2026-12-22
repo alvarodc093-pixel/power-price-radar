@@ -8,12 +8,17 @@ equivocaría más de lo que dice su evaluación.
 
 Para la previsión del día siguiente se usa la API de pronóstico, con las
 mismas variables. Todas las horas se piden en UTC.
+
+El archivo responde despacio a peticiones de un año entero (a menudo más de
+dos minutos), así que cada año se pide por trimestres y se guarda unido en
+un fichero; los puntos se descargan en paralelo.
 """
 
 from __future__ import annotations
 
 import json
 import logging
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -48,6 +53,18 @@ def parsear(cuerpo: dict[str, Any], punto: Punto) -> pd.DataFrame:
     return df
 
 
+def trimestres(inicio: date, fin: date) -> list[tuple[date, date]]:
+    """Tramos de trimestre natural que cubren [inicio, fin]."""
+    tramos = []
+    actual = inicio
+    while actual <= fin:
+        mes_fin = (actual.month - 1) // 3 * 3 + 3
+        ultimo = (pd.Timestamp(actual.year, mes_fin, 1) + pd.offsets.MonthEnd(0)).date()
+        tramos.append((actual, min(ultimo, fin)))
+        actual = (pd.Timestamp(ultimo) + pd.Timedelta(days=1)).date()
+    return tramos
+
+
 def historico_punto(
     cliente: ClienteHttp, punto: Punto, anio: int, desde: date, hasta: date, cache: Path
 ) -> pd.DataFrame:
@@ -57,22 +74,31 @@ def historico_punto(
     if ruta.exists() and anio < hasta.year:
         cuerpo = json.loads(ruta.read_text(encoding="utf-8"))
     else:
-        params = _parametros(punto) | {"start_date": str(inicio), "end_date": str(fin)}
-        cuerpo = cliente.get(URL_HISTORICO, params=params).json()
+        horario: dict[str, list[Any]] = {v: [] for v in ["time", *VARIABLES_METEO]}
+        for a, b in trimestres(inicio, fin):
+            params = _parametros(punto) | {"start_date": str(a), "end_date": str(b)}
+            parte = cliente.get(URL_HISTORICO, params=params).json()["hourly"]
+            for variable, valores in horario.items():
+                valores.extend(parte[variable])
+        cuerpo = {"hourly": horario}
         cache.mkdir(parents=True, exist_ok=True)
         ruta.write_text(json.dumps(cuerpo), encoding="utf-8")
     return parsear(cuerpo, punto)
 
 
 def historico(
-    cliente: ClienteHttp, desde: date, hasta: date, cache: Path
+    cliente: ClienteHttp, desde: date, hasta: date, cache: Path, hilos: int = 4
 ) -> pd.DataFrame:
     """Previsiones archivadas de todos los puntos, por año y punto."""
-    partes = []
-    for anio in range(desde.year, hasta.year + 1):
-        for punto in PUNTOS:
-            partes.append(historico_punto(cliente, punto, anio, desde, hasta, cache))
-        logger.info("Open-Meteo %d: %d puntos", anio, len(PUNTOS))
+    tareas = [(p, a) for a in range(desde.year, hasta.year + 1) for p in PUNTOS]
+    with ThreadPoolExecutor(hilos) as grupo:
+        partes = list(
+            grupo.map(
+                lambda t: historico_punto(cliente, t[0], t[1], desde, hasta, cache),
+                tareas,
+            )
+        )
+    logger.info("Open-Meteo: %d puntos y años", len(tareas))
     todo = pd.concat(partes, ignore_index=True).drop_duplicates(["hora_utc", "punto"])
     fechas = todo["hora_utc"].dt.date
     return todo[(fechas >= desde) & (fechas <= hasta)].reset_index(drop=True)

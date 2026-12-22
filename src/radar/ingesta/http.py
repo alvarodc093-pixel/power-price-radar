@@ -10,6 +10,7 @@ espera creciente antes de dar el dato por perdido.
 from __future__ import annotations
 
 import logging
+import threading
 import time
 from typing import Any
 
@@ -37,6 +38,7 @@ class ClienteHttp:
         self._pausa_s = pausa_s
         self._timeout_s = timeout_s
         self._ultima = 0.0
+        self._cerrojo = threading.Lock()  # la pausa vale también entre hilos
         self._sesion = requests.Session()
         self._sesion.headers["User-Agent"] = USER_AGENT
 
@@ -76,10 +78,11 @@ class ClienteHttp:
         raise ErrorFuente(f"{url}: {motivo} tras {INTENTOS} intentos")
 
     def _esperar_turno(self) -> None:
-        restante = self._pausa_s - (time.monotonic() - self._ultima)
-        if restante > 0:
-            time.sleep(restante)
-        self._ultima = time.monotonic()
+        with self._cerrojo:
+            restante = self._pausa_s - (time.monotonic() - self._ultima)
+            if restante > 0:
+                time.sleep(restante)
+            self._ultima = time.monotonic()
 
 
 def _espera_429(resp: requests.Response, intento: int) -> float:
