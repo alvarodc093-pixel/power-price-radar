@@ -11,7 +11,8 @@ mismas variables. Todas las horas se piden en UTC.
 
 El archivo responde despacio a peticiones de un año entero (a menudo más de
 dos minutos), así que cada año se pide por trimestres y se guarda unido en
-un fichero; los puntos se descargan en paralelo.
+un fichero. Las peticiones van de una en una: con varias a la vez responde
+429 «Too many concurrent requests».
 """
 
 from __future__ import annotations
@@ -87,7 +88,7 @@ def historico_punto(
 
 
 def historico(
-    cliente: ClienteHttp, desde: date, hasta: date, cache: Path, hilos: int = 4
+    cliente: ClienteHttp, desde: date, hasta: date, cache: Path, hilos: int = 1
 ) -> pd.DataFrame:
     """Previsiones archivadas de todos los puntos, por año y punto."""
     tareas = [(p, a) for a in range(desde.year, hasta.year + 1) for p in PUNTOS]
