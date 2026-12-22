@@ -86,9 +86,30 @@ def _secciones_markdown(texto: str, nivel_max: int = 3) -> list[tuple[str, str]]
     return secciones
 
 
+def _limpiar(texto: str) -> str:
+    """Quita imágenes, comentarios HTML y separadores, que no responden nada."""
+    texto = re.sub(r"<!--.*?-->", "", texto, flags=re.DOTALL)
+    texto = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", texto)
+    return re.sub(r"^---\s*$", "", texto, flags=re.MULTILINE).strip()
+
+
 def fragmentos_readme(ruta: Path) -> list[dict[str, Any]]:
+    texto = ruta.read_text(encoding="utf-8")
+    # La introducción (antes del primer «##») lleva los resultados clave.
+    inicio = re.search(r"^##\s", texto, flags=re.MULTILINE)
+    intro = re.sub(
+        r"^#\s.*$",
+        "",
+        texto[: inicio.start() if inicio else 0],
+        count=1,
+        flags=re.MULTILINE,
+    )
+    secciones = [("Resumen y resultados clave", intro)] + _secciones_markdown(texto)
     fragmentos = []
-    for titulo, cuerpo in _secciones_markdown(ruta.read_text(encoding="utf-8")):
+    for titulo, cuerpo in secciones:
+        cuerpo = _limpiar(cuerpo)
+        if not cuerpo:
+            continue
         nombre = re.sub(r"^\d+\.\s*", "", titulo)
         if nombre in SECCIONES_EXCLUIDAS:
             continue

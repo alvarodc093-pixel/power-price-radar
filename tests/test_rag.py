@@ -28,6 +28,23 @@ def test_secciones_y_troceado():
     assert all(len(t) <= rag.MAX_CARACTERES + 500 for t in trozos)
 
 
+def test_el_readme_incluye_la_introduccion(tmp_path):
+    ruta = tmp_path / "README.md"
+    ruta.write_text(
+        "# Título\n\nResultados clave: 25 % menos error.\n\n![captura](a.png)\n\n"
+        "---\n\n## 1. Datos\n\nOMIE.\n\n<!-- marca -->\n\n## Licencia\n\nMIT.\n",
+        encoding="utf-8",
+    )
+    fragmentos = rag.fragmentos_readme(ruta)
+    titulos = [f["titulo"] for f in fragmentos]
+    assert titulos == ["README · Resumen y resultados clave", "README · 1. Datos"]
+    assert "25 %" in fragmentos[0]["texto"] and "Título" not in fragmentos[0]["texto"]
+    assert (
+        "captura" not in fragmentos[0]["texto"]
+        and "marca" not in fragmentos[1]["texto"]
+    )
+
+
 def test_las_tablas_se_compactan():
     tabla = "| a      | b      |\n| ------ | ------ |\n| 1      | 2      |"
     (trozo,) = rag._trocear("T", tabla)
