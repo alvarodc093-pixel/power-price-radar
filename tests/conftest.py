@@ -56,7 +56,7 @@ def raw_sintetico(dias: int = 120, inicio: str = "2025-01-01", semilla: int = 0)
             "hidraulica": 50000.0,
             "nuclear": 150000.0,
             "ciclo_combinado": 80000.0,
-            "eolica": 160000.0,
+            "eolica": 160000.0 + (40 - gas_dia) * 3000,
             "solar_fv": 90000.0,
             "solar_termica": 3000.0,
             "cogeneracion": 20000.0,

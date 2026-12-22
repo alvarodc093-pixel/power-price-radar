@@ -78,10 +78,16 @@ def historico(
     return todo[(fechas >= desde) & (fechas <= hasta)].reset_index(drop=True)
 
 
-def pronostico(cliente: ClienteHttp, dias: int = 3) -> pd.DataFrame:
-    """Pronóstico actual de todos los puntos para hoy y los próximos días."""
+def pronostico(
+    cliente: ClienteHttp, dias: int = 3, dias_atras: int = 1
+) -> pd.DataFrame:
+    """Pronóstico actual de todos los puntos: hoy, los próximos días y los pasados.
+
+    Los días pasados son lo que el modelo meteorológico dio para ellos, la
+    misma clase de dato que el archivo de previsiones del entrenamiento.
+    """
     partes = []
     for punto in PUNTOS:
-        params = _parametros(punto) | {"forecast_days": dias, "past_days": 1}
+        params = _parametros(punto) | {"forecast_days": dias, "past_days": dias_atras}
         partes.append(parsear(cliente.get(URL_PRONOSTICO, params=params).json(), punto))
     return pd.concat(partes, ignore_index=True)

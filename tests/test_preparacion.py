@@ -52,12 +52,16 @@ def test_meteo_por_grupo_promedia_sus_puntos(raw) -> None:
     assert tiempo["temperatura"].eq(15).all()
 
 
-def test_tabla_diaria(tablas) -> None:
+def test_tabla_diaria(tablas, raw) -> None:
     dias = tablas["dias"]
     fila = dias.iloc[1]
     assert fila["precio_min"] <= fila["precio_medio"] <= fila["precio_max"]
     assert fila["nuclear_gwh"] == 150
-    assert fila["renovable_pct"] == pytest.approx(303000 / 600000 * 100)
+    gen = raw["generacion"].set_index("fecha").loc[fila["fecha"]]
+    renovable = gen[["hidraulica", "eolica", "solar_fv", "solar_termica"]].sum()
+    assert fila["renovable_pct"] == pytest.approx(
+        renovable / gen["total"] * 100, abs=0.01
+    )
     assert 0 <= fila["horas_negativas"] <= fila["horas_cero"] <= 24
 
 
