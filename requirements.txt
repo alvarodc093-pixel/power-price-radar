@@ -1,0 +1,28 @@
+# Versiones exactas, probadas con Python 3.13.
+# Ingesta
+requests==2.34.2
+python-dotenv==1.2.4
+openpyxl==3.1.5
+holidays==0.111
+
+# Datos y modelo
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.10.0
+scipy==1.18.1
+
+# Notebooks
+matplotlib==3.11.2
+seaborn==0.13.2
+jupyter==1.1.1
+nbconvert==7.18.0
+ipykernel==7.4.0
+
+# Calidad
+pytest==9.2.0
+pytest-cov==7.1.0
+responses==0.26.3
+ruff==0.17.8
+
+# El propio paquete (src/radar), para poder usar `python -m radar...`
+-e .
