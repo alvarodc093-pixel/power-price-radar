@@ -227,3 +227,18 @@ def test_descargar_recientes_pide_cada_fuente(monkeypatch, tmp_path) -> None:
     raw = prevision.descargar_recientes(date(2026, 1, 29), tmp_path)
     assert set(raw) == {"precios", "demanda", "generacion", "gas", "meteo"}
     assert sorted(llamadas) == ["demanda", "gas", "generacion", "meteo", "omie"]
+
+
+# --- informe -------------------------------------------------------------------
+
+
+def test_informe_resume_las_metricas(proyecto, monkeypatch, capsys) -> None:
+    from radar import informe
+
+    raiz, _ = proyecto
+    monkeypatch.setattr("radar.config.DIR_APP_DATOS", raiz / "app" / "data")
+    informe.main()
+    texto = capsys.readouterr().out
+    assert "**Modelo elegido:**" in texto
+    assert "(elegido)" in texto
+    assert texto.count("\n| ") >= 5
