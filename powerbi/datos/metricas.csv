@@ -1,0 +1,5 @@
+modelo,elegido,mae,rmse,cv_mae
+Igual que hoy,No,23.23,37.95,18.964
+Igual que hace una semana,No,33.9,50.55,28.037
+Ridge,No,20.5,28.06,17.613
+Gradient boosting,Sí,17.48,25.73,14.738
