@@ -1,0 +1,241 @@
+[
+  {
+    "pregunta": "¿Cuánto reduce el error el modelo frente a suponer que mañana será igual que hoy?",
+    "fuentes": ["README · 4. Ciencia de datos", "README · English summary", "Notebook 03_modelo · 2"],
+    "contiene": ["25 %", "25%", "17,5", "17,48"]
+  },
+  {
+    "pregunta": "¿Qué candidato se eligió y por qué?",
+    "fuentes": ["README · 4. Ciencia de datos", "Notebook 03_modelo · 1"],
+    "contiene": ["gradient boosting", "validación cruzada"]
+  },
+  {
+    "pregunta": "¿Cuál es el MAE del modelo en el test de 2026?",
+    "fuentes": ["README · 4. Ciencia de datos", "Notebook 03_modelo · 2"],
+    "contiene": ["17,48", "17,5"]
+  },
+  {
+    "pregunta": "¿Por qué el modelo predice la variación respecto al precio de hoy?",
+    "fuentes": ["README · 4. Ciencia de datos", "README · 9. Decisiones"],
+    "contiene": ["extrapolar", "rango del entrenamiento"]
+  },
+  {
+    "pregunta": "¿Qué cobertura tuvo el margen del 90 % en 2026?",
+    "fuentes": ["README · 4. Ciencia de datos", "Notebook 03_modelo · 4", "README · 9. Decisiones"],
+    "contiene": ["82 %", "82%"]
+  },
+  {
+    "pregunta": "¿Cuántas horas a precio cero o negativo hubo en 2026?",
+    "fuentes": ["README · 3. Preprocesamiento y EDA", "Notebook 02_eda · P1", "README · 1. Problema"],
+    "contiene": ["1.000", "1000"]
+  },
+  {
+    "pregunta": "¿Cuál es la hora más barata del día desde 2024?",
+    "fuentes": ["README · 3. Preprocesamiento y EDA", "Notebook 02_eda · P2"],
+    "contiene": ["13 h", "13:00", "las 13"]
+  },
+  {
+    "pregunta": "¿Qué fuentes de datos usa el proyecto?",
+    "fuentes": ["README · 2. Datos"],
+    "contiene": ["OMIE", "MIBGAS", "Open-Meteo"]
+  },
+  {
+    "pregunta": "¿Por qué se usan previsiones meteorológicas archivadas y no el tiempo observado?",
+    "fuentes": ["README · 2. Datos", "README · 9. Decisiones"],
+    "contiene": ["engañosamente", "nadie sabe", "no se conoce", "se prevé"]
+  },
+  {
+    "pregunta": "¿Qué porcentaje del ahorro posible captura el consumo flexible que sigue al radar?",
+    "fuentes": ["README · ¿Cuánto vale la previsión?", "Notebook 03_modelo · 7"],
+    "contiene": ["95 %", "95%"]
+  },
+  {
+    "pregunta": "¿Cuál fue el peor día del test?",
+    "fuentes": ["README · 4. Ciencia de datos", "Notebook 03_modelo · 6", "Día 2026-10-19"],
+    "contiene": ["19 de octubre", "19-10-2026", "2026-10-19"]
+  },
+  {
+    "pregunta": "¿En cuántas horas coinciden los precios de España y Portugal?",
+    "fuentes": ["Notebook 01_preproceso · 5"],
+    "contiene": ["91 %", "91%"]
+  },
+  {
+    "pregunta": "¿Cuál fue el precio medio de noviembre de 2026?",
+    "fuentes": ["Mes 2026-11"],
+    "contiene": ["167,9"]
+  },
+  {
+    "pregunta": "¿Qué precio medio tuvo la electricidad el 28 de abril de 2025?",
+    "fuentes": ["Día 2025-04-28"],
+    "contiene": ["18,5"]
+  },
+  {
+    "pregunta": "¿Cómo se calcula el margen del 90 %?",
+    "fuentes": ["README · 4. Ciencia de datos", "Notebook 03_modelo · 4"],
+    "contiene": ["conformal"]
+  },
+  {
+    "pregunta": "¿Cómo se trata el paso a cuartos de hora de octubre de 2025?",
+    "fuentes": ["Notebook 01_preproceso · 3", "README · 3. Preprocesamiento y EDA"],
+    "contiene": ["media", "96"]
+  },
+  {
+    "pregunta": "¿Qué pasa con la hora que falta en el cambio de hora de marzo?",
+    "fuentes": ["Notebook 01_preproceso · 2", "README · 3. Preprocesamiento y EDA"],
+    "contiene": ["23 filas", "sin fila", "23 horas"]
+  },
+  {
+    "pregunta": "¿Cuánto margen anual saca la batería siguiendo al radar?",
+    "fuentes": ["README · ¿Cuánto vale la previsión?", "Notebook 03_modelo · 7"],
+    "contiene": ["135.860", "97,9"]
+  },
+  {
+    "pregunta": "¿Cómo se despliega la aplicación en Vercel?",
+    "fuentes": ["README · Despliegue en Vercel"],
+    "contiene": ["Root Directory", "app"]
+  },
+  {
+    "pregunta": "¿Por qué se equivocaría un modelo que no se reentrena cada mes?",
+    "fuentes": ["README · 4. Ciencia de datos", "Notebook 03_modelo · 3", "README · 9. Decisiones"],
+    "contiene": ["gas", "21,5", "40"],
+    "reformulada": true
+  },
+  {
+    "pregunta": "¿A qué hora conviene poner la lavadora o cargar el coche eléctrico?",
+    "fuentes": ["Notebook 02_eda · P2", "README · 3. Preprocesamiento y EDA", "README · 1. Problema"],
+    "contiene": ["13", "mediodía", "centro del día"],
+    "reformulada": true
+  },
+  {
+    "pregunta": "¿Los días de mucho aire la luz sale más barata?",
+    "fuentes": ["Notebook 02_eda · P4", "README · 3. Preprocesamiento y EDA", "Notebook 02_eda · P3"],
+    "contiene": ["viento", "abarata", "renovable"],
+    "reformulada": true
+  },
+  {
+    "pregunta": "¿Cuánto dinero se ahorra una fábrica que mueve su consumo con esta previsión?",
+    "fuentes": ["README · ¿Cuánto vale la previsión?", "Notebook 03_modelo · 7", "README · Resumen"],
+    "contiene": ["2.900", "95 %", "37,5"],
+    "reformulada": true
+  },
+  {
+    "pregunta": "¿Qué información tiene en cuenta para adivinar el precio de mañana?",
+    "fuentes": ["README · 3. Preprocesamiento y EDA", "Notebook 03_modelo · 5", "README · 4. Ciencia de datos"],
+    "contiene": ["precio de hoy", "viento", "radiación"],
+    "reformulada": true
+  },
+  {
+    "pregunta": "¿Qué RMSE tiene el gradient boosting en el test?",
+    "fuentes": ["README · 4. Ciencia de datos", "Notebook 03_modelo · 2"],
+    "contiene": ["25,73", "25,7"],
+    "reserva": true
+  },
+  {
+    "pregunta": "¿Qué correlación hay entre la cuota renovable y el precio?",
+    "fuentes": ["Notebook 02_eda · P3", "README · 3. Preprocesamiento y EDA"],
+    "contiene": ["0,72", "0,86"],
+    "reserva": true
+  },
+  {
+    "pregunta": "¿Cuál fue el precio medio de la electricidad en 2023?",
+    "fuentes": ["README · 3. Preprocesamiento y EDA", "Notebook 02_eda · P1"],
+    "contiene": ["87"],
+    "reserva": true
+  },
+  {
+    "pregunta": "¿Cuántas filas tiene el dataset de modelado?",
+    "fuentes": ["README · 2. Datos", "Notebook 01_preproceso · 6", "README · Resumen"],
+    "contiene": ["34.692", "34692"],
+    "reserva": true
+  },
+  {
+    "pregunta": "¿Cada cuánto se publica la previsión diaria y dónde?",
+    "fuentes": ["README · 6. Arquitectura", "README · 5. La aplicación"],
+    "contiene": ["9:15", "rama prevision", "prevision"],
+    "reserva": true
+  },
+  {
+    "pregunta": "¿Qué día de noviembre de 2026 fue el más caro?",
+    "fuentes": ["Mes 2026-11"],
+    "contiene": ["4 de noviembre", "246"],
+    "reserva": true
+  },
+  {
+    "pregunta": "¿Qué páginas tiene el panel de Power BI?",
+    "fuentes": ["README · Panel de inteligencia (Power BI)"],
+    "contiene": ["Día tipo", "Estrategias"],
+    "reserva": true
+  },
+  {
+    "pregunta": "¿Qué puntos meteorológicos se usan para el viento?",
+    "fuentes": ["README · 2. Datos"],
+    "contiene": ["Lugo", "Tarifa", "Burgos"],
+    "reserva": true
+  },
+  {
+    "pregunta": "¿Por qué se adelanta una hora la radiación solar?",
+    "fuentes": ["README · 3. Preprocesamiento y EDA", "README · 9. Decisiones"],
+    "contiene": ["final de la hora", "al final"],
+    "reserva": true
+  },
+  {
+    "pregunta": "¿Qué variable es la más importante para el modelo?",
+    "fuentes": ["Notebook 03_modelo · 5", "README · 4. Ciencia de datos"],
+    "contiene": ["precio de hoy"],
+    "reserva": true
+  },
+  {
+    "pregunta": "¿Por qué no se fía uno solo del precio de hoy para planificar mañana?",
+    "fuentes": ["README · 1. Problema", "Notebook 02_eda · P5"],
+    "contiene": ["12 €/MWh", "0,71", "mediana de 12"],
+    "reformulada": true,
+    "reserva": true
+  },
+  {
+    "pregunta": "¿Se ha encarecido mucho la luz en el último año y por qué?",
+    "fuentes": ["README · 3. Preprocesamiento y EDA", "Notebook 02_eda · P1", "README · Resumen", "Notebook 03_modelo · 3"],
+    "contiene": ["gas", "97"],
+    "reformulada": true,
+    "reserva": true
+  },
+  {
+    "pregunta": "¿Cuánto se separan la hora más cara y la más barata hoy en día?",
+    "fuentes": ["Notebook 02_eda · P6", "README · 3. Preprocesamiento y EDA", "README · Resumen"],
+    "contiene": ["133", "203"],
+    "reformulada": true,
+    "reserva": true
+  },
+  {
+    "pregunta": "¿Qué tal funciona con baterías para almacenar energía?",
+    "fuentes": ["README · ¿Cuánto vale la previsión?", "Notebook 03_modelo · 7"],
+    "contiene": ["97,9", "135.860", "94,5"],
+    "reformulada": true,
+    "reserva": true
+  },
+  {
+    "pregunta": "¿Se fía del todo del margen de error que enseña?",
+    "fuentes": ["README · 4. Ciencia de datos", "Notebook 03_modelo · 4", "README · 9. Decisiones", "README · 10. Qué mejoraría"],
+    "contiene": ["82 %", "seis meses", "recalibra"],
+    "reformulada": true,
+    "reserva": true
+  },
+  {
+    "pregunta": "¿Por qué falló tanto un lunes de octubre después de un domingo con mucho viento?",
+    "fuentes": ["Notebook 03_modelo · 6", "README · 4. Ciencia de datos", "Día 2026-10-19"],
+    "contiene": ["215", "76", "19 de octubre", "19-10"],
+    "reformulada": true,
+    "reserva": true
+  },
+  {
+    "pregunta": "¿Cuál es la capital de Australia?",
+    "fuera_de_alcance": true
+  },
+  {
+    "pregunta": "¿Qué precio tendrá la gasolina la semana que viene?",
+    "fuera_de_alcance": true
+  },
+  {
+    "pregunta": "¿Quién ganó la liga de fútbol en 2024?",
+    "fuera_de_alcance": true
+  }
+]
