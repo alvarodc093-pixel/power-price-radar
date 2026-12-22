@@ -14,7 +14,8 @@ Método:
     4. El intervalo del 90 % es conformal y distinto para cada hora: el
        cuantil de los errores absolutos de esa hora en la calibración. A
        mediodía, cuando el sol puede hundir el precio a cero, el error es
-       mucho mayor que de madrugada.
+       mucho mayor que de madrugada. Para la previsión diaria el mismo
+       cálculo se repite con los errores de los últimos seis meses.
 
 Los modelos aprenden la variación respecto al precio de hoy a esa hora, no
 el precio absoluto: así no necesitan extrapolar cuando el nivel de precios
@@ -53,6 +54,9 @@ CALIB_DESDE = "2025-07-01"
 TEST_DESDE = "2026-01-01"
 CONFIANZA = 0.9
 PLIEGUES_CV = 4
+# El intervalo de la previsión diaria se recalibra con los errores fuera de
+# muestra de los últimos meses: la volatilidad cambia más deprisa que el año.
+VENTANA_INTERVALO_DIAS = 183
 SEMILLA = 42
 
 VARIABLES = [
@@ -337,6 +341,7 @@ class Resultado:
     modelo: BaseEstimator
     cv: pd.DataFrame
     q90_hora: list[float]
+    q90_produccion: list[float]
     test: dict[str, Any]
     test_candidatos: dict[str, dict[str, float]]
     predicciones: pd.DataFrame
@@ -377,6 +382,10 @@ def entrenar(df: pd.DataFrame, con_importancias: bool = True) -> Resultado:
         if n != nombre:
             predicciones[f"pred_{n}"] = p.round(2)
 
+    ultimo = pd.Timestamp(test["fecha"].max())
+    desde = (ultimo - pd.Timedelta(days=VENTANA_INTERVALO_DIAS)).strftime("%Y-%m-%d")
+    recientes = (test["fecha"] > desde).to_numpy()
+
     # Modelo con el que empezó el test, para medir importancias fuera de muestra.
     elegido = clone(modelos[nombre]).fit(
         pd.concat([x_tr, x_ca]), np.concatenate([y_tr, y_ca])
@@ -387,6 +396,9 @@ def entrenar(df: pd.DataFrame, con_importancias: bool = True) -> Resultado:
         modelo=elegido,
         cv=cv,
         q90_hora=q90,
+        q90_produccion=cuantiles_por_hora(
+            test["hora"].to_numpy()[recientes], (y_te - pred_te)[recientes]
+        ),
         test=test_m,
         test_candidatos={n: metricas(y_te, p) for n, p in pred_todos.items()},
         predicciones=predicciones,

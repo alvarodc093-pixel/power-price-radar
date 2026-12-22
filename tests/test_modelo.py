@@ -40,6 +40,7 @@ def test_el_boosting_mejora_la_persistencia(resultado) -> None:
 
 def test_intervalo_por_hora_cubre_el_90(resultado) -> None:
     assert len(resultado.q90_hora) == 24
+    assert len(resultado.q90_produccion) == 24
     assert 0.8 <= resultado.test["cobertura_90"] <= 1
 
 

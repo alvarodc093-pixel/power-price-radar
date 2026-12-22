@@ -102,7 +102,7 @@ def documento_modelo(
         "elegido": res.nombre,
         "nombres": m.NOMBRES,
         "etiquetas": m.ETIQUETAS,
-        "modelo": m.a_json(produccion, res.q90_hora),
+        "modelo": m.a_json(produccion, res.q90_produccion),
         "entrenado_hasta": dataset["fecha"].max(),
         "metricas_test": res.test,
         "candidatos_test": res.test_candidatos,
@@ -168,7 +168,7 @@ def exportar(raiz: Path = config.RAIZ, con_importancias: bool = True) -> dict[st
     escribir_json(app / "mercado.json", documento_mercado(horas, dias, cifras))
     escribir_json(
         raiz / "app" / "tests" / "casos_dorados.json",
-        casos_dorados(produccion, res.q90_hora, dataset),
+        casos_dorados(produccion, res.q90_produccion, dataset),
     )
     return {"modelo": doc_modelo, "estrategias": cifras}
 
