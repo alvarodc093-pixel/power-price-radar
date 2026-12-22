@@ -52,6 +52,22 @@ def test_meteo_por_grupo_promedia_sus_puntos(raw) -> None:
     assert tiempo["temperatura"].eq(15).all()
 
 
+def test_la_radiacion_se_asigna_a_la_hora_que_empieza() -> None:
+    meteo = pd.DataFrame(
+        {
+            "hora_utc": ["2025-06-01 12:00:00+00:00", "2025-06-01 13:00:00+00:00"],
+            "punto": "Sevilla",
+            "grupo": "solar",
+            "temperature_2m": 0.0,
+            "wind_speed_100m": 0.0,
+            "shortwave_radiation": [700.0, 800.0],
+        }
+    )
+    tiempo = prep.meteo_por_grupo(meteo).set_index("hora_utc")["radiacion"]
+    # La media de 12:00-13:00 llega marcada a las 13:00.
+    assert tiempo[pd.Timestamp("2025-06-01 12:00", tz="UTC")] == 800.0
+
+
 def test_tabla_diaria(tablas, raw) -> None:
     dias = tablas["dias"]
     fila = dias.iloc[1]

@@ -43,17 +43,30 @@ TECNOLOGIAS = ["nuclear", "hidraulica", "eolica", "solar_fv", "ciclo_combinado"]
 
 
 def meteo_por_grupo(meteo: pd.DataFrame) -> pd.DataFrame:
-    """Media de cada variable en los puntos de su grupo, por hora UTC."""
+    """Media de cada variable en los puntos de su grupo, por hora UTC.
+
+    Open-Meteo da la radiación como media de la hora *anterior* a la marca
+    (la de las 15:00 es la de 14:00-15:00), mientras que el precio de una
+    hora es el del intervalo que empieza en ella. La radiación se adelanta
+    una hora para que cada fila hable del mismo intervalo; viento y
+    temperatura son instantáneos y se dejan en su marca.
+    """
     grupos = {
-        "eolico": ("wind_speed_100m", "viento"),
-        "solar": ("shortwave_radiation", "radiacion"),
-        "demanda": ("temperature_2m", "temperatura"),
+        "eolico": ("wind_speed_100m", "viento", 0),
+        "solar": ("shortwave_radiation", "radiacion", 1),
+        "demanda": ("temperature_2m", "temperatura", 0),
     }
     partes = []
-    for grupo, (variable, nombre) in grupos.items():
+    for grupo, (variable, nombre, adelanto_h) in grupos.items():
         serie = meteo[meteo["grupo"] == grupo].groupby("hora_utc")[variable].mean()
+        serie.index = pd.to_datetime(serie.index, utc=True) - pd.Timedelta(
+            hours=adelanto_h
+        )
         partes.append(serie.rename(nombre))
-    return pd.concat(partes, axis=1).round(2).reset_index()
+    marcas = pd.DatetimeIndex(pd.to_datetime(meteo["hora_utc"].unique(), utc=True))
+    marcas = marcas.sort_values()
+    unida = pd.concat(partes, axis=1, sort=True).reindex(marcas)
+    return unida.round(2).rename_axis("hora_utc").reset_index()
 
 
 def a_hora_local(df: pd.DataFrame) -> pd.DataFrame:
