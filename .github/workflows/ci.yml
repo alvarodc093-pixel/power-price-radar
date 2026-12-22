@@ -19,6 +19,30 @@ jobs:
       - run: ruff format --check .
       - run: pytest --cov --cov-report=term
 
+  app:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      # En CI no se pide la previsión a GitHub: se usa la incluida en la app.
+      PREVISION_URL: http://127.0.0.1:9/no-disponible
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run humo
+
   secretos:
     runs-on: ubuntu-latest
     steps:
