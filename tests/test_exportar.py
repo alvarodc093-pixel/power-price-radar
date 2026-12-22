@@ -61,6 +61,13 @@ def test_hallazgos_serializables(tablas) -> None:
     assert len(eda.precio_por_renovable(tablas["dias"])) >= 1
 
 
+def test_el_rango_termina_en_el_ultimo_dia_con_precio(tablas) -> None:
+    dias = tablas["dias"].copy()
+    extra = dias.iloc[[-1]].assign(fecha="2099-01-01", precio_medio=float("nan"))
+    cifras = eda.hallazgos(tablas["horas"], pd.concat([dias, extra], ignore_index=True))
+    assert cifras["rango"]["hasta"] == dias["fecha"].max()
+
+
 # --- exportación -----------------------------------------------------------------
 
 

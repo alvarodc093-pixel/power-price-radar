@@ -160,5 +160,10 @@ def hallazgos(horas: pd.DataFrame, dias: pd.DataFrame) -> dict[str, Any]:
         )
         if len(perfil_ultimo)
         else None,
-        "rango": {"desde": dias["fecha"].min(), "hasta": dias["fecha"].max()},
+        # Solo días con precio: la tabla diaria lleva también el día siguiente
+        # al último publicado, con su previsión meteorológica.
+        "rango": {
+            "desde": dias.loc[dias["precio_medio"].notna(), "fecha"].min(),
+            "hasta": dias.loc[dias["precio_medio"].notna(), "fecha"].max(),
+        },
     }
