@@ -1,0 +1,2902 @@
+{
+ "por_anio": [
+  {
+   "anio": "2023",
+   "precio_medio": 87.11,
+   "horas": 8759,
+   "horas_cero": 108,
+   "horas_negativas": 0,
+   "gas_medio": 39.2,
+   "renovable_pct": 49.28,
+   "spread_medio": 73.28,
+   "pct_horas_cero": 1.23
+  },
+  {
+   "anio": "2024",
+   "precio_medio": 63.04,
+   "horas": 8783,
+   "horas_cero": 784,
+   "horas_negativas": 247,
+   "gas_medio": 34.76,
+   "renovable_pct": 55.0,
+   "spread_medio": 71.27,
+   "pct_horas_cero": 8.93
+  },
+  {
+   "anio": "2025",
+   "precio_medio": 65.29,
+   "horas": 8759,
+   "horas_cero": 800,
+   "horas_negativas": 553,
+   "gas_medio": 35.91,
+   "renovable_pct": 53.93,
+   "spread_medio": 98.44,
+   "pct_horas_cero": 9.13
+  },
+  {
+   "anio": "2026",
+   "precio_medio": 97.26,
+   "horas": 8567,
+   "horas_cero": 1000,
+   "horas_negativas": 690,
+   "gas_medio": 58.03,
+   "renovable_pct": 54.06,
+   "spread_medio": 132.77,
+   "pct_horas_cero": 11.67
+  }
+ ],
+ "mensual": [
+  {
+   "mes": "2023-01",
+   "precio_medio": 69.55,
+   "gas_medio": 59.85,
+   "horas_cero": 13.0,
+   "renovable_pct": 55.89,
+   "solar_gwh": 56.29,
+   "eolica_gwh": 240.62
+  },
+  {
+   "mes": "2023-02",
+   "precio_medio": 133.47,
+   "gas_medio": 52.32,
+   "horas_cero": 0.0,
+   "renovable_pct": 43.59,
+   "solar_gwh": 76.91,
+   "eolica_gwh": 167.05
+  },
+  {
+   "mes": "2023-03",
+   "precio_medio": 89.61,
+   "gas_medio": 43.69,
+   "horas_cero": 8.0,
+   "renovable_pct": 51.94,
+   "solar_gwh": 99.91,
+   "eolica_gwh": 215.98
+  },
+  {
+   "mes": "2023-04",
+   "precio_medio": 73.73,
+   "gas_medio": 38.13,
+   "horas_cero": 19.0,
+   "renovable_pct": 51.62,
+   "solar_gwh": 126.15,
+   "eolica_gwh": 163.41
+  },
+  {
+   "mes": "2023-05",
+   "precio_medio": 74.21,
+   "gas_medio": 28.83,
+   "horas_cero": 12.0,
+   "renovable_pct": 52.69,
+   "solar_gwh": 124.93,
+   "eolica_gwh": 176.3
+  },
+  {
+   "mes": "2023-06",
+   "precio_medio": 93.02,
+   "gas_medio": 31.09,
+   "horas_cero": 1.0,
+   "renovable_pct": 44.33,
+   "solar_gwh": 128.95,
+   "eolica_gwh": 102.78
+  },
+  {
+   "mes": "2023-07",
+   "precio_medio": 90.47,
+   "gas_medio": 30.07,
+   "horas_cero": 12.0,
+   "renovable_pct": 44.96,
+   "solar_gwh": 147.06,
+   "eolica_gwh": 124.56
+  },
+  {
+   "mes": "2023-08",
+   "precio_medio": 96.05,
+   "gas_medio": 34.15,
+   "horas_cero": 12.0,
+   "renovable_pct": 45.16,
+   "solar_gwh": 143.84,
+   "eolica_gwh": 137.93
+  },
+  {
+   "mes": "2023-09",
+   "precio_medio": 103.34,
+   "gas_medio": 37.04,
+   "horas_cero": 4.0,
+   "renovable_pct": 40.52,
+   "solar_gwh": 112.34,
+   "eolica_gwh": 119.96
+  },
+  {
+   "mes": "2023-10",
+   "precio_medio": 90.15,
+   "gas_medio": 43.21,
+   "horas_cero": 6.0,
+   "renovable_pct": 48.56,
+   "solar_gwh": 85.29,
+   "eolica_gwh": 187.29
+  },
+  {
+   "mes": "2023-11",
+   "precio_medio": 63.45,
+   "gas_medio": 38.43,
+   "horas_cero": 19.0,
+   "renovable_pct": 59.05,
+   "solar_gwh": 67.29,
+   "eolica_gwh": 233.56
+  },
+  {
+   "mes": "2023-12",
+   "precio_medio": 72.17,
+   "gas_medio": 34.53,
+   "horas_cero": 2.0,
+   "renovable_pct": 52.48,
+   "solar_gwh": 60.68,
+   "eolica_gwh": 188.4
+  },
+  {
+   "mes": "2024-01",
+   "precio_medio": 74.1,
+   "gas_medio": 29.74,
+   "horas_cero": 0.0,
+   "renovable_pct": 50.6,
+   "solar_gwh": 62.34,
+   "eolica_gwh": 184.51
+  },
+  {
+   "mes": "2024-02",
+   "precio_medio": 40.0,
+   "gas_medio": 25.39,
+   "horas_cero": 34.0,
+   "renovable_pct": 58.21,
+   "solar_gwh": 89.96,
+   "eolica_gwh": 240.06
+  },
+  {
+   "mes": "2024-03",
+   "precio_medio": 20.28,
+   "gas_medio": 26.91,
+   "horas_cero": 134.0,
+   "renovable_pct": 63.88,
+   "solar_gwh": 99.14,
+   "eolica_gwh": 198.23
+  },
+  {
+   "mes": "2024-04",
+   "precio_medio": 13.67,
+   "gas_medio": 29.34,
+   "horas_cero": 263.0,
+   "renovable_pct": 63.69,
+   "solar_gwh": 134.32,
+   "eolica_gwh": 156.86
+  },
+  {
+   "mes": "2024-05",
+   "precio_medio": 30.4,
+   "gas_medio": 32.05,
+   "horas_cero": 110.0,
+   "renovable_pct": 61.94,
+   "solar_gwh": 165.45,
+   "eolica_gwh": 137.96
+  },
+  {
+   "mes": "2024-06",
+   "precio_medio": 56.08,
+   "gas_medio": 34.64,
+   "horas_cero": 79.0,
+   "renovable_pct": 57.37,
+   "solar_gwh": 159.29,
+   "eolica_gwh": 147.97
+  },
+  {
+   "mes": "2024-07",
+   "precio_medio": 72.31,
+   "gas_medio": 32.51,
+   "horas_cero": 57.0,
+   "renovable_pct": 53.98,
+   "solar_gwh": 187.94,
+   "eolica_gwh": 136.45
+  },
+  {
+   "mes": "2024-08",
+   "precio_medio": 91.05,
+   "gas_medio": 38.56,
+   "horas_cero": 35.0,
+   "renovable_pct": 51.29,
+   "solar_gwh": 173.8,
+   "eolica_gwh": 127.79
+  },
+  {
+   "mes": "2024-09",
+   "precio_medio": 72.62,
+   "gas_medio": 36.68,
+   "horas_cero": 57.0,
+   "renovable_pct": 51.08,
+   "solar_gwh": 140.21,
+   "eolica_gwh": 154.86
+  },
+  {
+   "mes": "2024-10",
+   "precio_medio": 68.54,
+   "gas_medio": 40.34,
+   "horas_cero": 15.0,
+   "renovable_pct": 53.7,
+   "solar_gwh": 90.34,
+   "eolica_gwh": 183.6
+  },
+  {
+   "mes": "2024-11",
+   "precio_medio": 104.43,
+   "gas_medio": 44.36,
+   "horas_cero": 0.0,
+   "renovable_pct": 48.58,
+   "solar_gwh": 78.22,
+   "eolica_gwh": 161.11
+  },
+  {
+   "mes": "2024-12",
+   "precio_medio": 111.24,
+   "gas_medio": 46.14,
+   "horas_cero": 0.0,
+   "renovable_pct": 45.9,
+   "solar_gwh": 80.93,
+   "eolica_gwh": 170.4
+  },
+  {
+   "mes": "2025-01",
+   "precio_medio": 96.69,
+   "gas_medio": 48.45,
+   "horas_cero": 1.0,
+   "renovable_pct": 53.83,
+   "solar_gwh": 75.18,
+   "eolica_gwh": 245.29
+  },
+  {
+   "mes": "2025-02",
+   "precio_medio": 108.31,
+   "gas_medio": 50.25,
+   "horas_cero": 0.0,
+   "renovable_pct": 52.21,
+   "solar_gwh": 115.52,
+   "eolica_gwh": 134.58
+  },
+  {
+   "mes": "2025-03",
+   "precio_medio": 53.03,
+   "gas_medio": 41.33,
+   "horas_cero": 72.0,
+   "renovable_pct": 59.81,
+   "solar_gwh": 100.84,
+   "eolica_gwh": 219.12
+  },
+  {
+   "mes": "2025-04",
+   "precio_medio": 26.81,
+   "gas_medio": 33.72,
+   "horas_cero": 179.0,
+   "renovable_pct": 62.66,
+   "solar_gwh": 136.89,
+   "eolica_gwh": 146.46
+  },
+  {
+   "mes": "2025-05",
+   "precio_medio": 16.93,
+   "gas_medio": 34.11,
+   "horas_cero": 269.0,
+   "renovable_pct": 59.86,
+   "solar_gwh": 160.35,
+   "eolica_gwh": 113.0
+  },
+  {
+   "mes": "2025-06",
+   "precio_medio": 72.6,
+   "gas_medio": 36.61,
+   "horas_cero": 86.0,
+   "renovable_pct": 52.89,
+   "solar_gwh": 203.26,
+   "eolica_gwh": 108.11
+  },
+  {
+   "mes": "2025-07",
+   "precio_medio": 70.01,
+   "gas_medio": 34.03,
+   "horas_cero": 30.0,
+   "renovable_pct": 53.55,
+   "solar_gwh": 204.75,
+   "eolica_gwh": 149.44
+  },
+  {
+   "mes": "2025-08",
+   "precio_medio": 68.44,
+   "gas_medio": 32.51,
+   "horas_cero": 57.0,
+   "renovable_pct": 50.6,
+   "solar_gwh": 190.14,
+   "eolica_gwh": 121.94
+  },
+  {
+   "mes": "2025-09",
+   "precio_medio": 61.04,
+   "gas_medio": 31.82,
+   "horas_cero": 66.0,
+   "renovable_pct": 51.46,
+   "solar_gwh": 170.02,
+   "eolica_gwh": 138.03
+  },
+  {
+   "mes": "2025-10",
+   "precio_medio": 75.77,
+   "gas_medio": 31.17,
+   "horas_cero": 24.0,
+   "renovable_pct": 48.28,
+   "solar_gwh": 131.94,
+   "eolica_gwh": 148.38
+  },
+  {
+   "mes": "2025-11",
+   "precio_medio": 58.65,
+   "gas_medio": 30.13,
+   "horas_cero": 16.0,
+   "renovable_pct": 54.99,
+   "solar_gwh": 104.94,
+   "eolica_gwh": 240.11
+  },
+  {
+   "mes": "2025-12",
+   "precio_medio": 77.91,
+   "gas_medio": 27.84,
+   "horas_cero": 0.0,
+   "renovable_pct": 47.03,
+   "solar_gwh": 73.53,
+   "eolica_gwh": 176.23
+  },
+  {
+   "mes": "2026-01",
+   "precio_medio": 71.67,
+   "gas_medio": 35.55,
+   "horas_cero": 20.0,
+   "renovable_pct": 53.69,
+   "solar_gwh": 74.96,
+   "eolica_gwh": 268.72
+  },
+  {
+   "mes": "2026-02",
+   "precio_medio": 16.41,
+   "gas_medio": 31.45,
+   "horas_cero": 203.0,
+   "renovable_pct": 61.86,
+   "solar_gwh": 92.98,
+   "eolica_gwh": 228.36
+  },
+  {
+   "mes": "2026-03",
+   "precio_medio": 41.71,
+   "gas_medio": 52.66,
+   "horas_cero": 141.0,
+   "renovable_pct": 61.55,
+   "solar_gwh": 140.02,
+   "eolica_gwh": 171.0
+  },
+  {
+   "mes": "2026-04",
+   "precio_medio": 42.44,
+   "gas_medio": 44.34,
+   "horas_cero": 168.0,
+   "renovable_pct": 57.63,
+   "solar_gwh": 170.7,
+   "eolica_gwh": 130.05
+  },
+  {
+   "mes": "2026-05",
+   "precio_medio": 54.23,
+   "gas_medio": 46.24,
+   "horas_cero": 138.0,
+   "renovable_pct": 58.32,
+   "solar_gwh": 202.93,
+   "eolica_gwh": 109.47
+  },
+  {
+   "mes": "2026-06",
+   "precio_medio": 69.59,
+   "gas_medio": 44.93,
+   "horas_cero": 112.0,
+   "renovable_pct": 57.2,
+   "solar_gwh": 240.25,
+   "eolica_gwh": 130.09
+  },
+  {
+   "mes": "2026-07",
+   "precio_medio": 104.75,
+   "gas_medio": 55.5,
+   "horas_cero": 74.0,
+   "renovable_pct": 52.82,
+   "solar_gwh": 250.36,
+   "eolica_gwh": 127.98
+  },
+  {
+   "mes": "2026-08",
+   "precio_medio": 118.25,
+   "gas_medio": 62.06,
+   "horas_cero": 61.0,
+   "renovable_pct": 51.41,
+   "solar_gwh": 237.78,
+   "eolica_gwh": 113.86
+  },
+  {
+   "mes": "2026-09",
+   "precio_medio": 143.25,
+   "gas_medio": 77.47,
+   "horas_cero": 33.0,
+   "renovable_pct": 49.38,
+   "solar_gwh": 210.64,
+   "eolica_gwh": 116.28
+  },
+  {
+   "mes": "2026-10",
+   "precio_medio": 166.62,
+   "gas_medio": 86.45,
+   "horas_cero": 30.0,
+   "renovable_pct": 46.91,
+   "solar_gwh": 155.35,
+   "eolica_gwh": 129.37
+  },
+  {
+   "mes": "2026-11",
+   "precio_medio": 167.89,
+   "gas_medio": 87.64,
+   "horas_cero": 19.0,
+   "renovable_pct": 52.14,
+   "solar_gwh": 101.32,
+   "eolica_gwh": 225.74
+  },
+  {
+   "mes": "2026-12",
+   "precio_medio": 186.53,
+   "gas_medio": 75.16,
+   "horas_cero": 1.0,
+   "renovable_pct": 43.0,
+   "solar_gwh": 104.17,
+   "eolica_gwh": 173.46
+  }
+ ],
+ "perfil_horario": [
+  {
+   "anio": "2023",
+   "estacion": "Invierno",
+   "hora": 0,
+   "precio_medio": 86.04
+  },
+  {
+   "anio": "2023",
+   "estacion": "Invierno",
+   "hora": 1,
+   "precio_medio": 78.72
+  },
+  {
+   "anio": "2023",
+   "estacion": "Invierno",
+   "hora": 2,
+   "precio_medio": 74.11
+  },
+  {
+   "anio": "2023",
+   "estacion": "Invierno",
+   "hora": 3,
+   "precio_medio": 70.78
+  },
+  {
+   "anio": "2023",
+   "estacion": "Invierno",
+   "hora": 4,
+   "precio_medio": 69.51
+  },
+  {
+   "anio": "2023",
+   "estacion": "Invierno",
+   "hora": 5,
+   "precio_medio": 72.65
+  },
+  {
+   "anio": "2023",
+   "estacion": "Invierno",
+   "hora": 6,
+   "precio_medio": 80.96
+  },
+  {
+   "anio": "2023",
+   "estacion": "Invierno",
+   "hora": 7,
+   "precio_medio": 93.69
+  },
+  {
+   "anio": "2023",
+   "estacion": "Invierno",
+   "hora": 8,
+   "precio_medio": 104.74
+  },
+  {
+   "anio": "2023",
+   "estacion": "Invierno",
+   "hora": 9,
+   "precio_medio": 99.57
+  },
+  {
+   "anio": "2023",
+   "estacion": "Invierno",
+   "hora": 10,
+   "precio_medio": 88.69
+  },
+  {
+   "anio": "2023",
+   "estacion": "Invierno",
+   "hora": 11,
+   "precio_medio": 81.86
+  },
+  {
+   "anio": "2023",
+   "estacion": "Invierno",
+   "hora": 12,
+   "precio_medio": 78.59
+  },
+  {
+   "anio": "2023",
+   "estacion": "Invierno",
+   "hora": 13,
+   "precio_medio": 75.86
+  },
+  {
+   "anio": "2023",
+   "estacion": "Invierno",
+   "hora": 14,
+   "precio_medio": 74.15
+  },
+  {
+   "anio": "2023",
+   "estacion": "Invierno",
+   "hora": 15,
+   "precio_medio": 73.85
+  },
+  {
+   "anio": "2023",
+   "estacion": "Invierno",
+   "hora": 16,
+   "precio_medio": 81.08
+  },
+  {
+   "anio": "2023",
+   "estacion": "Invierno",
+   "hora": 17,
+   "precio_medio": 98.91
+  },
+  {
+   "anio": "2023",
+   "estacion": "Invierno",
+   "hora": 18,
+   "precio_medio": 114.44
+  },
+  {
+   "anio": "2023",
+   "estacion": "Invierno",
+   "hora": 19,
+   "precio_medio": 127.62
+  },
+  {
+   "anio": "2023",
+   "estacion": "Invierno",
+   "hora": 20,
+   "precio_medio": 127.49
+  },
+  {
+   "anio": "2023",
+   "estacion": "Invierno",
+   "hora": 21,
+   "precio_medio": 117.4
+  },
+  {
+   "anio": "2023",
+   "estacion": "Invierno",
+   "hora": 22,
+   "precio_medio": 104.35
+  },
+  {
+   "anio": "2023",
+   "estacion": "Invierno",
+   "hora": 23,
+   "precio_medio": 93.13
+  },
+  {
+   "anio": "2023",
+   "estacion": "Otoño",
+   "hora": 0,
+   "precio_medio": 88.25
+  },
+  {
+   "anio": "2023",
+   "estacion": "Otoño",
+   "hora": 1,
+   "precio_medio": 81.93
+  },
+  {
+   "anio": "2023",
+   "estacion": "Otoño",
+   "hora": 2,
+   "precio_medio": 78.22
+  },
+  {
+   "anio": "2023",
+   "estacion": "Otoño",
+   "hora": 3,
+   "precio_medio": 76.03
+  },
+  {
+   "anio": "2023",
+   "estacion": "Otoño",
+   "hora": 4,
+   "precio_medio": 74.77
+  },
+  {
+   "anio": "2023",
+   "estacion": "Otoño",
+   "hora": 5,
+   "precio_medio": 76.74
+  },
+  {
+   "anio": "2023",
+   "estacion": "Otoño",
+   "hora": 6,
+   "precio_medio": 86.89
+  },
+  {
+   "anio": "2023",
+   "estacion": "Otoño",
+   "hora": 7,
+   "precio_medio": 99.47
+  },
+  {
+   "anio": "2023",
+   "estacion": "Otoño",
+   "hora": 8,
+   "precio_medio": 104.11
+  },
+  {
+   "anio": "2023",
+   "estacion": "Otoño",
+   "hora": 9,
+   "precio_medio": 93.28
+  },
+  {
+   "anio": "2023",
+   "estacion": "Otoño",
+   "hora": 10,
+   "precio_medio": 78.7
+  },
+  {
+   "anio": "2023",
+   "estacion": "Otoño",
+   "hora": 11,
+   "precio_medio": 69.75
+  },
+  {
+   "anio": "2023",
+   "estacion": "Otoño",
+   "hora": 12,
+   "precio_medio": 66.07
+  },
+  {
+   "anio": "2023",
+   "estacion": "Otoño",
+   "hora": 13,
+   "precio_medio": 64.14
+  },
+  {
+   "anio": "2023",
+   "estacion": "Otoño",
+   "hora": 14,
+   "precio_medio": 61.53
+  },
+  {
+   "anio": "2023",
+   "estacion": "Otoño",
+   "hora": 15,
+   "precio_medio": 61.33
+  },
+  {
+   "anio": "2023",
+   "estacion": "Otoño",
+   "hora": 16,
+   "precio_medio": 69.34
+  },
+  {
+   "anio": "2023",
+   "estacion": "Otoño",
+   "hora": 17,
+   "precio_medio": 83.11
+  },
+  {
+   "anio": "2023",
+   "estacion": "Otoño",
+   "hora": 18,
+   "precio_medio": 100.4
+  },
+  {
+   "anio": "2023",
+   "estacion": "Otoño",
+   "hora": 19,
+   "precio_medio": 113.35
+  },
+  {
+   "anio": "2023",
+   "estacion": "Otoño",
+   "hora": 20,
+   "precio_medio": 120.42
+  },
+  {
+   "anio": "2023",
+   "estacion": "Otoño",
+   "hora": 21,
+   "precio_medio": 113.36
+  },
+  {
+   "anio": "2023",
+   "estacion": "Otoño",
+   "hora": 22,
+   "precio_medio": 101.97
+  },
+  {
+   "anio": "2023",
+   "estacion": "Otoño",
+   "hora": 23,
+   "precio_medio": 93.54
+  },
+  {
+   "anio": "2023",
+   "estacion": "Primavera",
+   "hora": 0,
+   "precio_medio": 94.89
+  },
+  {
+   "anio": "2023",
+   "estacion": "Primavera",
+   "hora": 1,
+   "precio_medio": 87.68
+  },
+  {
+   "anio": "2023",
+   "estacion": "Primavera",
+   "hora": 2,
+   "precio_medio": 84.64
+  },
+  {
+   "anio": "2023",
+   "estacion": "Primavera",
+   "hora": 3,
+   "precio_medio": 82.06
+  },
+  {
+   "anio": "2023",
+   "estacion": "Primavera",
+   "hora": 4,
+   "precio_medio": 80.2
+  },
+  {
+   "anio": "2023",
+   "estacion": "Primavera",
+   "hora": 5,
+   "precio_medio": 84.28
+  },
+  {
+   "anio": "2023",
+   "estacion": "Primavera",
+   "hora": 6,
+   "precio_medio": 92.96
+  },
+  {
+   "anio": "2023",
+   "estacion": "Primavera",
+   "hora": 7,
+   "precio_medio": 104.3
+  },
+  {
+   "anio": "2023",
+   "estacion": "Primavera",
+   "hora": 8,
+   "precio_medio": 102.81
+  },
+  {
+   "anio": "2023",
+   "estacion": "Primavera",
+   "hora": 9,
+   "precio_medio": 85.17
+  },
+  {
+   "anio": "2023",
+   "estacion": "Primavera",
+   "hora": 10,
+   "precio_medio": 67.16
+  },
+  {
+   "anio": "2023",
+   "estacion": "Primavera",
+   "hora": 11,
+   "precio_medio": 58.68
+  },
+  {
+   "anio": "2023",
+   "estacion": "Primavera",
+   "hora": 12,
+   "precio_medio": 54.54
+  },
+  {
+   "anio": "2023",
+   "estacion": "Primavera",
+   "hora": 13,
+   "precio_medio": 50.59
+  },
+  {
+   "anio": "2023",
+   "estacion": "Primavera",
+   "hora": 14,
+   "precio_medio": 45.82
+  },
+  {
+   "anio": "2023",
+   "estacion": "Primavera",
+   "hora": 15,
+   "precio_medio": 40.78
+  },
+  {
+   "anio": "2023",
+   "estacion": "Primavera",
+   "hora": 16,
+   "precio_medio": 41.55
+  },
+  {
+   "anio": "2023",
+   "estacion": "Primavera",
+   "hora": 17,
+   "precio_medio": 49.05
+  },
+  {
+   "anio": "2023",
+   "estacion": "Primavera",
+   "hora": 18,
+   "precio_medio": 62.22
+  },
+  {
+   "anio": "2023",
+   "estacion": "Primavera",
+   "hora": 19,
+   "precio_medio": 89.93
+  },
+  {
+   "anio": "2023",
+   "estacion": "Primavera",
+   "hora": 20,
+   "precio_medio": 114.57
+  },
+  {
+   "anio": "2023",
+   "estacion": "Primavera",
+   "hora": 21,
+   "precio_medio": 118.59
+  },
+  {
+   "anio": "2023",
+   "estacion": "Primavera",
+   "hora": 22,
+   "precio_medio": 110.34
+  },
+  {
+   "anio": "2023",
+   "estacion": "Primavera",
+   "hora": 23,
+   "precio_medio": 99.67
+  },
+  {
+   "anio": "2023",
+   "estacion": "Verano",
+   "hora": 0,
+   "precio_medio": 108.93
+  },
+  {
+   "anio": "2023",
+   "estacion": "Verano",
+   "hora": 1,
+   "precio_medio": 102.0
+  },
+  {
+   "anio": "2023",
+   "estacion": "Verano",
+   "hora": 2,
+   "precio_medio": 96.97
+  },
+  {
+   "anio": "2023",
+   "estacion": "Verano",
+   "hora": 3,
+   "precio_medio": 95.4
+  },
+  {
+   "anio": "2023",
+   "estacion": "Verano",
+   "hora": 4,
+   "precio_medio": 93.53
+  },
+  {
+   "anio": "2023",
+   "estacion": "Verano",
+   "hora": 5,
+   "precio_medio": 96.16
+  },
+  {
+   "anio": "2023",
+   "estacion": "Verano",
+   "hora": 6,
+   "precio_medio": 103.64
+  },
+  {
+   "anio": "2023",
+   "estacion": "Verano",
+   "hora": 7,
+   "precio_medio": 108.86
+  },
+  {
+   "anio": "2023",
+   "estacion": "Verano",
+   "hora": 8,
+   "precio_medio": 105.42
+  },
+  {
+   "anio": "2023",
+   "estacion": "Verano",
+   "hora": 9,
+   "precio_medio": 92.94
+  },
+  {
+   "anio": "2023",
+   "estacion": "Verano",
+   "hora": 10,
+   "precio_medio": 81.47
+  },
+  {
+   "anio": "2023",
+   "estacion": "Verano",
+   "hora": 11,
+   "precio_medio": 74.48
+  },
+  {
+   "anio": "2023",
+   "estacion": "Verano",
+   "hora": 12,
+   "precio_medio": 72.51
+  },
+  {
+   "anio": "2023",
+   "estacion": "Verano",
+   "hora": 13,
+   "precio_medio": 70.61
+  },
+  {
+   "anio": "2023",
+   "estacion": "Verano",
+   "hora": 14,
+   "precio_medio": 67.42
+  },
+  {
+   "anio": "2023",
+   "estacion": "Verano",
+   "hora": 15,
+   "precio_medio": 65.67
+  },
+  {
+   "anio": "2023",
+   "estacion": "Verano",
+   "hora": 16,
+   "precio_medio": 67.09
+  },
+  {
+   "anio": "2023",
+   "estacion": "Verano",
+   "hora": 17,
+   "precio_medio": 74.66
+  },
+  {
+   "anio": "2023",
+   "estacion": "Verano",
+   "hora": 18,
+   "precio_medio": 83.28
+  },
+  {
+   "anio": "2023",
+   "estacion": "Verano",
+   "hora": 19,
+   "precio_medio": 100.27
+  },
+  {
+   "anio": "2023",
+   "estacion": "Verano",
+   "hora": 20,
+   "precio_medio": 115.72
+  },
+  {
+   "anio": "2023",
+   "estacion": "Verano",
+   "hora": 21,
+   "precio_medio": 123.73
+  },
+  {
+   "anio": "2023",
+   "estacion": "Verano",
+   "hora": 22,
+   "precio_medio": 121.75
+  },
+  {
+   "anio": "2023",
+   "estacion": "Verano",
+   "hora": 23,
+   "precio_medio": 113.85
+  },
+  {
+   "anio": "2024",
+   "estacion": "Invierno",
+   "hora": 0,
+   "precio_medio": 74.59
+  },
+  {
+   "anio": "2024",
+   "estacion": "Invierno",
+   "hora": 1,
+   "precio_medio": 68.37
+  },
+  {
+   "anio": "2024",
+   "estacion": "Invierno",
+   "hora": 2,
+   "precio_medio": 64.32
+  },
+  {
+   "anio": "2024",
+   "estacion": "Invierno",
+   "hora": 3,
+   "precio_medio": 61.48
+  },
+  {
+   "anio": "2024",
+   "estacion": "Invierno",
+   "hora": 4,
+   "precio_medio": 59.9
+  },
+  {
+   "anio": "2024",
+   "estacion": "Invierno",
+   "hora": 5,
+   "precio_medio": 62.2
+  },
+  {
+   "anio": "2024",
+   "estacion": "Invierno",
+   "hora": 6,
+   "precio_medio": 69.83
+  },
+  {
+   "anio": "2024",
+   "estacion": "Invierno",
+   "hora": 7,
+   "precio_medio": 81.39
+  },
+  {
+   "anio": "2024",
+   "estacion": "Invierno",
+   "hora": 8,
+   "precio_medio": 89.76
+  },
+  {
+   "anio": "2024",
+   "estacion": "Invierno",
+   "hora": 9,
+   "precio_medio": 83.78
+  },
+  {
+   "anio": "2024",
+   "estacion": "Invierno",
+   "hora": 10,
+   "precio_medio": 72.33
+  },
+  {
+   "anio": "2024",
+   "estacion": "Invierno",
+   "hora": 11,
+   "precio_medio": 63.91
+  },
+  {
+   "anio": "2024",
+   "estacion": "Invierno",
+   "hora": 12,
+   "precio_medio": 60.95
+  },
+  {
+   "anio": "2024",
+   "estacion": "Invierno",
+   "hora": 13,
+   "precio_medio": 59.5
+  },
+  {
+   "anio": "2024",
+   "estacion": "Invierno",
+   "hora": 14,
+   "precio_medio": 59.71
+  },
+  {
+   "anio": "2024",
+   "estacion": "Invierno",
+   "hora": 15,
+   "precio_medio": 61.56
+  },
+  {
+   "anio": "2024",
+   "estacion": "Invierno",
+   "hora": 16,
+   "precio_medio": 70.63
+  },
+  {
+   "anio": "2024",
+   "estacion": "Invierno",
+   "hora": 17,
+   "precio_medio": 84.95
+  },
+  {
+   "anio": "2024",
+   "estacion": "Invierno",
+   "hora": 18,
+   "precio_medio": 96.25
+  },
+  {
+   "anio": "2024",
+   "estacion": "Invierno",
+   "hora": 19,
+   "precio_medio": 102.35
+  },
+  {
+   "anio": "2024",
+   "estacion": "Invierno",
+   "hora": 20,
+   "precio_medio": 106.89
+  },
+  {
+   "anio": "2024",
+   "estacion": "Invierno",
+   "hora": 21,
+   "precio_medio": 97.48
+  },
+  {
+   "anio": "2024",
+   "estacion": "Invierno",
+   "hora": 22,
+   "precio_medio": 88.67
+  },
+  {
+   "anio": "2024",
+   "estacion": "Invierno",
+   "hora": 23,
+   "precio_medio": 80.4
+  },
+  {
+   "anio": "2024",
+   "estacion": "Otoño",
+   "hora": 0,
+   "precio_medio": 88.05
+  },
+  {
+   "anio": "2024",
+   "estacion": "Otoño",
+   "hora": 1,
+   "precio_medio": 81.79
+  },
+  {
+   "anio": "2024",
+   "estacion": "Otoño",
+   "hora": 2,
+   "precio_medio": 77.73
+  },
+  {
+   "anio": "2024",
+   "estacion": "Otoño",
+   "hora": 3,
+   "precio_medio": 74.75
+  },
+  {
+   "anio": "2024",
+   "estacion": "Otoño",
+   "hora": 4,
+   "precio_medio": 72.56
+  },
+  {
+   "anio": "2024",
+   "estacion": "Otoño",
+   "hora": 5,
+   "precio_medio": 75.29
+  },
+  {
+   "anio": "2024",
+   "estacion": "Otoño",
+   "hora": 6,
+   "precio_medio": 85.22
+  },
+  {
+   "anio": "2024",
+   "estacion": "Otoño",
+   "hora": 7,
+   "precio_medio": 99.04
+  },
+  {
+   "anio": "2024",
+   "estacion": "Otoño",
+   "hora": 8,
+   "precio_medio": 105.23
+  },
+  {
+   "anio": "2024",
+   "estacion": "Otoño",
+   "hora": 9,
+   "precio_medio": 90.48
+  },
+  {
+   "anio": "2024",
+   "estacion": "Otoño",
+   "hora": 10,
+   "precio_medio": 71.14
+  },
+  {
+   "anio": "2024",
+   "estacion": "Otoño",
+   "hora": 11,
+   "precio_medio": 58.84
+  },
+  {
+   "anio": "2024",
+   "estacion": "Otoño",
+   "hora": 12,
+   "precio_medio": 53.6
+  },
+  {
+   "anio": "2024",
+   "estacion": "Otoño",
+   "hora": 13,
+   "precio_medio": 50.72
+  },
+  {
+   "anio": "2024",
+   "estacion": "Otoño",
+   "hora": 14,
+   "precio_medio": 48.67
+  },
+  {
+   "anio": "2024",
+   "estacion": "Otoño",
+   "hora": 15,
+   "precio_medio": 48.72
+  },
+  {
+   "anio": "2024",
+   "estacion": "Otoño",
+   "hora": 16,
+   "precio_medio": 58.1
+  },
+  {
+   "anio": "2024",
+   "estacion": "Otoño",
+   "hora": 17,
+   "precio_medio": 73.68
+  },
+  {
+   "anio": "2024",
+   "estacion": "Otoño",
+   "hora": 18,
+   "precio_medio": 94.39
+  },
+  {
+   "anio": "2024",
+   "estacion": "Otoño",
+   "hora": 19,
+   "precio_medio": 113.97
+  },
+  {
+   "anio": "2024",
+   "estacion": "Otoño",
+   "hora": 20,
+   "precio_medio": 122.24
+  },
+  {
+   "anio": "2024",
+   "estacion": "Otoño",
+   "hora": 21,
+   "precio_medio": 117.09
+  },
+  {
+   "anio": "2024",
+   "estacion": "Otoño",
+   "hora": 22,
+   "precio_medio": 103.71
+  },
+  {
+   "anio": "2024",
+   "estacion": "Otoño",
+   "hora": 23,
+   "precio_medio": 96.17
+  },
+  {
+   "anio": "2024",
+   "estacion": "Primavera",
+   "hora": 0,
+   "precio_medio": 29.32
+  },
+  {
+   "anio": "2024",
+   "estacion": "Primavera",
+   "hora": 1,
+   "precio_medio": 25.18
+  },
+  {
+   "anio": "2024",
+   "estacion": "Primavera",
+   "hora": 2,
+   "precio_medio": 23.22
+  },
+  {
+   "anio": "2024",
+   "estacion": "Primavera",
+   "hora": 3,
+   "precio_medio": 22.49
+  },
+  {
+   "anio": "2024",
+   "estacion": "Primavera",
+   "hora": 4,
+   "precio_medio": 21.84
+  },
+  {
+   "anio": "2024",
+   "estacion": "Primavera",
+   "hora": 5,
+   "precio_medio": 23.4
+  },
+  {
+   "anio": "2024",
+   "estacion": "Primavera",
+   "hora": 6,
+   "precio_medio": 27.83
+  },
+  {
+   "anio": "2024",
+   "estacion": "Primavera",
+   "hora": 7,
+   "precio_medio": 38.55
+  },
+  {
+   "anio": "2024",
+   "estacion": "Primavera",
+   "hora": 8,
+   "precio_medio": 32.19
+  },
+  {
+   "anio": "2024",
+   "estacion": "Primavera",
+   "hora": 9,
+   "precio_medio": 17.11
+  },
+  {
+   "anio": "2024",
+   "estacion": "Primavera",
+   "hora": 10,
+   "precio_medio": 10.16
+  },
+  {
+   "anio": "2024",
+   "estacion": "Primavera",
+   "hora": 11,
+   "precio_medio": 6.86
+  },
+  {
+   "anio": "2024",
+   "estacion": "Primavera",
+   "hora": 12,
+   "precio_medio": 6.02
+  },
+  {
+   "anio": "2024",
+   "estacion": "Primavera",
+   "hora": 13,
+   "precio_medio": 4.78
+  },
+  {
+   "anio": "2024",
+   "estacion": "Primavera",
+   "hora": 14,
+   "precio_medio": 4.12
+  },
+  {
+   "anio": "2024",
+   "estacion": "Primavera",
+   "hora": 15,
+   "precio_medio": 3.7
+  },
+  {
+   "anio": "2024",
+   "estacion": "Primavera",
+   "hora": 16,
+   "precio_medio": 4.19
+  },
+  {
+   "anio": "2024",
+   "estacion": "Primavera",
+   "hora": 17,
+   "precio_medio": 6.9
+  },
+  {
+   "anio": "2024",
+   "estacion": "Primavera",
+   "hora": 18,
+   "precio_medio": 13.31
+  },
+  {
+   "anio": "2024",
+   "estacion": "Primavera",
+   "hora": 19,
+   "precio_medio": 28.2
+  },
+  {
+   "anio": "2024",
+   "estacion": "Primavera",
+   "hora": 20,
+   "precio_medio": 42.48
+  },
+  {
+   "anio": "2024",
+   "estacion": "Primavera",
+   "hora": 21,
+   "precio_medio": 50.31
+  },
+  {
+   "anio": "2024",
+   "estacion": "Primavera",
+   "hora": 22,
+   "precio_medio": 41.95
+  },
+  {
+   "anio": "2024",
+   "estacion": "Primavera",
+   "hora": 23,
+   "precio_medio": 32.96
+  },
+  {
+   "anio": "2024",
+   "estacion": "Verano",
+   "hora": 0,
+   "precio_medio": 95.28
+  },
+  {
+   "anio": "2024",
+   "estacion": "Verano",
+   "hora": 1,
+   "precio_medio": 89.27
+  },
+  {
+   "anio": "2024",
+   "estacion": "Verano",
+   "hora": 2,
+   "precio_medio": 85.83
+  },
+  {
+   "anio": "2024",
+   "estacion": "Verano",
+   "hora": 3,
+   "precio_medio": 85.68
+  },
+  {
+   "anio": "2024",
+   "estacion": "Verano",
+   "hora": 4,
+   "precio_medio": 84.3
+  },
+  {
+   "anio": "2024",
+   "estacion": "Verano",
+   "hora": 5,
+   "precio_medio": 85.57
+  },
+  {
+   "anio": "2024",
+   "estacion": "Verano",
+   "hora": 6,
+   "precio_medio": 90.49
+  },
+  {
+   "anio": "2024",
+   "estacion": "Verano",
+   "hora": 7,
+   "precio_medio": 96.78
+  },
+  {
+   "anio": "2024",
+   "estacion": "Verano",
+   "hora": 8,
+   "precio_medio": 86.11
+  },
+  {
+   "anio": "2024",
+   "estacion": "Verano",
+   "hora": 9,
+   "precio_medio": 70.05
+  },
+  {
+   "anio": "2024",
+   "estacion": "Verano",
+   "hora": 10,
+   "precio_medio": 54.7
+  },
+  {
+   "anio": "2024",
+   "estacion": "Verano",
+   "hora": 11,
+   "precio_medio": 45.32
+  },
+  {
+   "anio": "2024",
+   "estacion": "Verano",
+   "hora": 12,
+   "precio_medio": 42.39
+  },
+  {
+   "anio": "2024",
+   "estacion": "Verano",
+   "hora": 13,
+   "precio_medio": 41.04
+  },
+  {
+   "anio": "2024",
+   "estacion": "Verano",
+   "hora": 14,
+   "precio_medio": 39.26
+  },
+  {
+   "anio": "2024",
+   "estacion": "Verano",
+   "hora": 15,
+   "precio_medio": 37.31
+  },
+  {
+   "anio": "2024",
+   "estacion": "Verano",
+   "hora": 16,
+   "precio_medio": 37.37
+  },
+  {
+   "anio": "2024",
+   "estacion": "Verano",
+   "hora": 17,
+   "precio_medio": 42.66
+  },
+  {
+   "anio": "2024",
+   "estacion": "Verano",
+   "hora": 18,
+   "precio_medio": 54.99
+  },
+  {
+   "anio": "2024",
+   "estacion": "Verano",
+   "hora": 19,
+   "precio_medio": 74.69
+  },
+  {
+   "anio": "2024",
+   "estacion": "Verano",
+   "hora": 20,
+   "precio_medio": 94.93
+  },
+  {
+   "anio": "2024",
+   "estacion": "Verano",
+   "hora": 21,
+   "precio_medio": 114.64
+  },
+  {
+   "anio": "2024",
+   "estacion": "Verano",
+   "hora": 22,
+   "precio_medio": 111.1
+  },
+  {
+   "anio": "2024",
+   "estacion": "Verano",
+   "hora": 23,
+   "precio_medio": 100.26
+  },
+  {
+   "anio": "2025",
+   "estacion": "Invierno",
+   "hora": 0,
+   "precio_medio": 93.94
+  },
+  {
+   "anio": "2025",
+   "estacion": "Invierno",
+   "hora": 1,
+   "precio_medio": 85.99
+  },
+  {
+   "anio": "2025",
+   "estacion": "Invierno",
+   "hora": 2,
+   "precio_medio": 80.98
+  },
+  {
+   "anio": "2025",
+   "estacion": "Invierno",
+   "hora": 3,
+   "precio_medio": 76.78
+  },
+  {
+   "anio": "2025",
+   "estacion": "Invierno",
+   "hora": 4,
+   "precio_medio": 74.47
+  },
+  {
+   "anio": "2025",
+   "estacion": "Invierno",
+   "hora": 5,
+   "precio_medio": 78.13
+  },
+  {
+   "anio": "2025",
+   "estacion": "Invierno",
+   "hora": 6,
+   "precio_medio": 88.91
+  },
+  {
+   "anio": "2025",
+   "estacion": "Invierno",
+   "hora": 7,
+   "precio_medio": 105.72
+  },
+  {
+   "anio": "2025",
+   "estacion": "Invierno",
+   "hora": 8,
+   "precio_medio": 118.3
+  },
+  {
+   "anio": "2025",
+   "estacion": "Invierno",
+   "hora": 9,
+   "precio_medio": 103.29
+  },
+  {
+   "anio": "2025",
+   "estacion": "Invierno",
+   "hora": 10,
+   "precio_medio": 86.15
+  },
+  {
+   "anio": "2025",
+   "estacion": "Invierno",
+   "hora": 11,
+   "precio_medio": 75.34
+  },
+  {
+   "anio": "2025",
+   "estacion": "Invierno",
+   "hora": 12,
+   "precio_medio": 69.69
+  },
+  {
+   "anio": "2025",
+   "estacion": "Invierno",
+   "hora": 13,
+   "precio_medio": 66.23
+  },
+  {
+   "anio": "2025",
+   "estacion": "Invierno",
+   "hora": 14,
+   "precio_medio": 64.74
+  },
+  {
+   "anio": "2025",
+   "estacion": "Invierno",
+   "hora": 15,
+   "precio_medio": 68.35
+  },
+  {
+   "anio": "2025",
+   "estacion": "Invierno",
+   "hora": 16,
+   "precio_medio": 80.98
+  },
+  {
+   "anio": "2025",
+   "estacion": "Invierno",
+   "hora": 17,
+   "precio_medio": 102.13
+  },
+  {
+   "anio": "2025",
+   "estacion": "Invierno",
+   "hora": 18,
+   "precio_medio": 123.98
+  },
+  {
+   "anio": "2025",
+   "estacion": "Invierno",
+   "hora": 19,
+   "precio_medio": 134.62
+  },
+  {
+   "anio": "2025",
+   "estacion": "Invierno",
+   "hora": 20,
+   "precio_medio": 135.04
+  },
+  {
+   "anio": "2025",
+   "estacion": "Invierno",
+   "hora": 21,
+   "precio_medio": 122.91
+  },
+  {
+   "anio": "2025",
+   "estacion": "Invierno",
+   "hora": 22,
+   "precio_medio": 112.9
+  },
+  {
+   "anio": "2025",
+   "estacion": "Invierno",
+   "hora": 23,
+   "precio_medio": 102.47
+  },
+  {
+   "anio": "2025",
+   "estacion": "Otoño",
+   "hora": 0,
+   "precio_medio": 80.19
+  },
+  {
+   "anio": "2025",
+   "estacion": "Otoño",
+   "hora": 1,
+   "precio_medio": 72.71
+  },
+  {
+   "anio": "2025",
+   "estacion": "Otoño",
+   "hora": 2,
+   "precio_medio": 68.34
+  },
+  {
+   "anio": "2025",
+   "estacion": "Otoño",
+   "hora": 3,
+   "precio_medio": 65.56
+  },
+  {
+   "anio": "2025",
+   "estacion": "Otoño",
+   "hora": 4,
+   "precio_medio": 64.65
+  },
+  {
+   "anio": "2025",
+   "estacion": "Otoño",
+   "hora": 5,
+   "precio_medio": 67.37
+  },
+  {
+   "anio": "2025",
+   "estacion": "Otoño",
+   "hora": 6,
+   "precio_medio": 75.76
+  },
+  {
+   "anio": "2025",
+   "estacion": "Otoño",
+   "hora": 7,
+   "precio_medio": 89.79
+  },
+  {
+   "anio": "2025",
+   "estacion": "Otoño",
+   "hora": 8,
+   "precio_medio": 91.73
+  },
+  {
+   "anio": "2025",
+   "estacion": "Otoño",
+   "hora": 9,
+   "precio_medio": 67.29
+  },
+  {
+   "anio": "2025",
+   "estacion": "Otoño",
+   "hora": 10,
+   "precio_medio": 40.06
+  },
+  {
+   "anio": "2025",
+   "estacion": "Otoño",
+   "hora": 11,
+   "precio_medio": 26.41
+  },
+  {
+   "anio": "2025",
+   "estacion": "Otoño",
+   "hora": 12,
+   "precio_medio": 22.2
+  },
+  {
+   "anio": "2025",
+   "estacion": "Otoño",
+   "hora": 13,
+   "precio_medio": 20.11
+  },
+  {
+   "anio": "2025",
+   "estacion": "Otoño",
+   "hora": 14,
+   "precio_medio": 19.13
+  },
+  {
+   "anio": "2025",
+   "estacion": "Otoño",
+   "hora": 15,
+   "precio_medio": 22.74
+  },
+  {
+   "anio": "2025",
+   "estacion": "Otoño",
+   "hora": 16,
+   "precio_medio": 33.14
+  },
+  {
+   "anio": "2025",
+   "estacion": "Otoño",
+   "hora": 17,
+   "precio_medio": 53.09
+  },
+  {
+   "anio": "2025",
+   "estacion": "Otoño",
+   "hora": 18,
+   "precio_medio": 75.6
+  },
+  {
+   "anio": "2025",
+   "estacion": "Otoño",
+   "hora": 19,
+   "precio_medio": 100.82
+  },
+  {
+   "anio": "2025",
+   "estacion": "Otoño",
+   "hora": 20,
+   "precio_medio": 116.2
+  },
+  {
+   "anio": "2025",
+   "estacion": "Otoño",
+   "hora": 21,
+   "precio_medio": 113.07
+  },
+  {
+   "anio": "2025",
+   "estacion": "Otoño",
+   "hora": 22,
+   "precio_medio": 95.48
+  },
+  {
+   "anio": "2025",
+   "estacion": "Otoño",
+   "hora": 23,
+   "precio_medio": 85.03
+  },
+  {
+   "anio": "2025",
+   "estacion": "Primavera",
+   "hora": 0,
+   "precio_medio": 41.86
+  },
+  {
+   "anio": "2025",
+   "estacion": "Primavera",
+   "hora": 1,
+   "precio_medio": 33.61
+  },
+  {
+   "anio": "2025",
+   "estacion": "Primavera",
+   "hora": 2,
+   "precio_medio": 31.08
+  },
+  {
+   "anio": "2025",
+   "estacion": "Primavera",
+   "hora": 3,
+   "precio_medio": 28.39
+  },
+  {
+   "anio": "2025",
+   "estacion": "Primavera",
+   "hora": 4,
+   "precio_medio": 27.78
+  },
+  {
+   "anio": "2025",
+   "estacion": "Primavera",
+   "hora": 5,
+   "precio_medio": 30.44
+  },
+  {
+   "anio": "2025",
+   "estacion": "Primavera",
+   "hora": 6,
+   "precio_medio": 38.61
+  },
+  {
+   "anio": "2025",
+   "estacion": "Primavera",
+   "hora": 7,
+   "precio_medio": 54.89
+  },
+  {
+   "anio": "2025",
+   "estacion": "Primavera",
+   "hora": 8,
+   "precio_medio": 45.81
+  },
+  {
+   "anio": "2025",
+   "estacion": "Primavera",
+   "hora": 9,
+   "precio_medio": 25.73
+  },
+  {
+   "anio": "2025",
+   "estacion": "Primavera",
+   "hora": 10,
+   "precio_medio": 15.19
+  },
+  {
+   "anio": "2025",
+   "estacion": "Primavera",
+   "hora": 11,
+   "precio_medio": 10.09
+  },
+  {
+   "anio": "2025",
+   "estacion": "Primavera",
+   "hora": 12,
+   "precio_medio": 8.17
+  },
+  {
+   "anio": "2025",
+   "estacion": "Primavera",
+   "hora": 13,
+   "precio_medio": 6.79
+  },
+  {
+   "anio": "2025",
+   "estacion": "Primavera",
+   "hora": 14,
+   "precio_medio": 6.1
+  },
+  {
+   "anio": "2025",
+   "estacion": "Primavera",
+   "hora": 15,
+   "precio_medio": 6.76
+  },
+  {
+   "anio": "2025",
+   "estacion": "Primavera",
+   "hora": 16,
+   "precio_medio": 8.96
+  },
+  {
+   "anio": "2025",
+   "estacion": "Primavera",
+   "hora": 17,
+   "precio_medio": 13.27
+  },
+  {
+   "anio": "2025",
+   "estacion": "Primavera",
+   "hora": 18,
+   "precio_medio": 24.63
+  },
+  {
+   "anio": "2025",
+   "estacion": "Primavera",
+   "hora": 19,
+   "precio_medio": 48.89
+  },
+  {
+   "anio": "2025",
+   "estacion": "Primavera",
+   "hora": 20,
+   "precio_medio": 69.1
+  },
+  {
+   "anio": "2025",
+   "estacion": "Primavera",
+   "hora": 21,
+   "precio_medio": 80.66
+  },
+  {
+   "anio": "2025",
+   "estacion": "Primavera",
+   "hora": 22,
+   "precio_medio": 67.84
+  },
+  {
+   "anio": "2025",
+   "estacion": "Primavera",
+   "hora": 23,
+   "precio_medio": 51.18
+  },
+  {
+   "anio": "2025",
+   "estacion": "Verano",
+   "hora": 0,
+   "precio_medio": 104.0
+  },
+  {
+   "anio": "2025",
+   "estacion": "Verano",
+   "hora": 1,
+   "precio_medio": 96.38
+  },
+  {
+   "anio": "2025",
+   "estacion": "Verano",
+   "hora": 2,
+   "precio_medio": 92.38
+  },
+  {
+   "anio": "2025",
+   "estacion": "Verano",
+   "hora": 3,
+   "precio_medio": 89.46
+  },
+  {
+   "anio": "2025",
+   "estacion": "Verano",
+   "hora": 4,
+   "precio_medio": 88.05
+  },
+  {
+   "anio": "2025",
+   "estacion": "Verano",
+   "hora": 5,
+   "precio_medio": 90.41
+  },
+  {
+   "anio": "2025",
+   "estacion": "Verano",
+   "hora": 6,
+   "precio_medio": 95.83
+  },
+  {
+   "anio": "2025",
+   "estacion": "Verano",
+   "hora": 7,
+   "precio_medio": 99.57
+  },
+  {
+   "anio": "2025",
+   "estacion": "Verano",
+   "hora": 8,
+   "precio_medio": 85.99
+  },
+  {
+   "anio": "2025",
+   "estacion": "Verano",
+   "hora": 9,
+   "precio_medio": 56.44
+  },
+  {
+   "anio": "2025",
+   "estacion": "Verano",
+   "hora": 10,
+   "precio_medio": 36.57
+  },
+  {
+   "anio": "2025",
+   "estacion": "Verano",
+   "hora": 11,
+   "precio_medio": 27.09
+  },
+  {
+   "anio": "2025",
+   "estacion": "Verano",
+   "hora": 12,
+   "precio_medio": 23.74
+  },
+  {
+   "anio": "2025",
+   "estacion": "Verano",
+   "hora": 13,
+   "precio_medio": 21.08
+  },
+  {
+   "anio": "2025",
+   "estacion": "Verano",
+   "hora": 14,
+   "precio_medio": 20.13
+  },
+  {
+   "anio": "2025",
+   "estacion": "Verano",
+   "hora": 15,
+   "precio_medio": 20.23
+  },
+  {
+   "anio": "2025",
+   "estacion": "Verano",
+   "hora": 16,
+   "precio_medio": 24.0
+  },
+  {
+   "anio": "2025",
+   "estacion": "Verano",
+   "hora": 17,
+   "precio_medio": 33.27
+  },
+  {
+   "anio": "2025",
+   "estacion": "Verano",
+   "hora": 18,
+   "precio_medio": 49.02
+  },
+  {
+   "anio": "2025",
+   "estacion": "Verano",
+   "hora": 19,
+   "precio_medio": 76.61
+  },
+  {
+   "anio": "2025",
+   "estacion": "Verano",
+   "hora": 20,
+   "precio_medio": 102.55
+  },
+  {
+   "anio": "2025",
+   "estacion": "Verano",
+   "hora": 21,
+   "precio_medio": 125.72
+  },
+  {
+   "anio": "2025",
+   "estacion": "Verano",
+   "hora": 22,
+   "precio_medio": 123.03
+  },
+  {
+   "anio": "2025",
+   "estacion": "Verano",
+   "hora": 23,
+   "precio_medio": 106.32
+  },
+  {
+   "anio": "2026",
+   "estacion": "Invierno",
+   "hora": 0,
+   "precio_medio": 85.95
+  },
+  {
+   "anio": "2026",
+   "estacion": "Invierno",
+   "hora": 1,
+   "precio_medio": 77.0
+  },
+  {
+   "anio": "2026",
+   "estacion": "Invierno",
+   "hora": 2,
+   "precio_medio": 72.42
+  },
+  {
+   "anio": "2026",
+   "estacion": "Invierno",
+   "hora": 3,
+   "precio_medio": 68.95
+  },
+  {
+   "anio": "2026",
+   "estacion": "Invierno",
+   "hora": 4,
+   "precio_medio": 67.37
+  },
+  {
+   "anio": "2026",
+   "estacion": "Invierno",
+   "hora": 5,
+   "precio_medio": 69.67
+  },
+  {
+   "anio": "2026",
+   "estacion": "Invierno",
+   "hora": 6,
+   "precio_medio": 76.83
+  },
+  {
+   "anio": "2026",
+   "estacion": "Invierno",
+   "hora": 7,
+   "precio_medio": 93.82
+  },
+  {
+   "anio": "2026",
+   "estacion": "Invierno",
+   "hora": 8,
+   "precio_medio": 101.29
+  },
+  {
+   "anio": "2026",
+   "estacion": "Invierno",
+   "hora": 9,
+   "precio_medio": 87.73
+  },
+  {
+   "anio": "2026",
+   "estacion": "Invierno",
+   "hora": 10,
+   "precio_medio": 76.08
+  },
+  {
+   "anio": "2026",
+   "estacion": "Invierno",
+   "hora": 11,
+   "precio_medio": 68.87
+  },
+  {
+   "anio": "2026",
+   "estacion": "Invierno",
+   "hora": 12,
+   "precio_medio": 65.34
+  },
+  {
+   "anio": "2026",
+   "estacion": "Invierno",
+   "hora": 13,
+   "precio_medio": 64.52
+  },
+  {
+   "anio": "2026",
+   "estacion": "Invierno",
+   "hora": 14,
+   "precio_medio": 64.62
+  },
+  {
+   "anio": "2026",
+   "estacion": "Invierno",
+   "hora": 15,
+   "precio_medio": 67.73
+  },
+  {
+   "anio": "2026",
+   "estacion": "Invierno",
+   "hora": 16,
+   "precio_medio": 76.97
+  },
+  {
+   "anio": "2026",
+   "estacion": "Invierno",
+   "hora": 17,
+   "precio_medio": 92.33
+  },
+  {
+   "anio": "2026",
+   "estacion": "Invierno",
+   "hora": 18,
+   "precio_medio": 109.24
+  },
+  {
+   "anio": "2026",
+   "estacion": "Invierno",
+   "hora": 19,
+   "precio_medio": 122.55
+  },
+  {
+   "anio": "2026",
+   "estacion": "Invierno",
+   "hora": 20,
+   "precio_medio": 125.91
+  },
+  {
+   "anio": "2026",
+   "estacion": "Invierno",
+   "hora": 21,
+   "precio_medio": 117.44
+  },
+  {
+   "anio": "2026",
+   "estacion": "Invierno",
+   "hora": 22,
+   "precio_medio": 100.62
+  },
+  {
+   "anio": "2026",
+   "estacion": "Invierno",
+   "hora": 23,
+   "precio_medio": 87.19
+  },
+  {
+   "anio": "2026",
+   "estacion": "Otoño",
+   "hora": 0,
+   "precio_medio": 192.52
+  },
+  {
+   "anio": "2026",
+   "estacion": "Otoño",
+   "hora": 1,
+   "precio_medio": 183.58
+  },
+  {
+   "anio": "2026",
+   "estacion": "Otoño",
+   "hora": 2,
+   "precio_medio": 175.94
+  },
+  {
+   "anio": "2026",
+   "estacion": "Otoño",
+   "hora": 3,
+   "precio_medio": 171.86
+  },
+  {
+   "anio": "2026",
+   "estacion": "Otoño",
+   "hora": 4,
+   "precio_medio": 170.38
+  },
+  {
+   "anio": "2026",
+   "estacion": "Otoño",
+   "hora": 5,
+   "precio_medio": 173.61
+  },
+  {
+   "anio": "2026",
+   "estacion": "Otoño",
+   "hora": 6,
+   "precio_medio": 188.82
+  },
+  {
+   "anio": "2026",
+   "estacion": "Otoño",
+   "hora": 7,
+   "precio_medio": 209.5
+  },
+  {
+   "anio": "2026",
+   "estacion": "Otoño",
+   "hora": 8,
+   "precio_medio": 208.71
+  },
+  {
+   "anio": "2026",
+   "estacion": "Otoño",
+   "hora": 9,
+   "precio_medio": 163.12
+  },
+  {
+   "anio": "2026",
+   "estacion": "Otoño",
+   "hora": 10,
+   "precio_medio": 110.26
+  },
+  {
+   "anio": "2026",
+   "estacion": "Otoño",
+   "hora": 11,
+   "precio_medio": 75.9
+  },
+  {
+   "anio": "2026",
+   "estacion": "Otoño",
+   "hora": 12,
+   "precio_medio": 65.02
+  },
+  {
+   "anio": "2026",
+   "estacion": "Otoño",
+   "hora": 13,
+   "precio_medio": 61.89
+  },
+  {
+   "anio": "2026",
+   "estacion": "Otoño",
+   "hora": 14,
+   "precio_medio": 64.09
+  },
+  {
+   "anio": "2026",
+   "estacion": "Otoño",
+   "hora": 15,
+   "precio_medio": 71.49
+  },
+  {
+   "anio": "2026",
+   "estacion": "Otoño",
+   "hora": 16,
+   "precio_medio": 95.7
+  },
+  {
+   "anio": "2026",
+   "estacion": "Otoño",
+   "hora": 17,
+   "precio_medio": 140.26
+  },
+  {
+   "anio": "2026",
+   "estacion": "Otoño",
+   "hora": 18,
+   "precio_medio": 192.0
+  },
+  {
+   "anio": "2026",
+   "estacion": "Otoño",
+   "hora": 19,
+   "precio_medio": 228.78
+  },
+  {
+   "anio": "2026",
+   "estacion": "Otoño",
+   "hora": 20,
+   "precio_medio": 241.21
+  },
+  {
+   "anio": "2026",
+   "estacion": "Otoño",
+   "hora": 21,
+   "precio_medio": 230.43
+  },
+  {
+   "anio": "2026",
+   "estacion": "Otoño",
+   "hora": 22,
+   "precio_medio": 212.66
+  },
+  {
+   "anio": "2026",
+   "estacion": "Otoño",
+   "hora": 23,
+   "precio_medio": 196.35
+  },
+  {
+   "anio": "2026",
+   "estacion": "Primavera",
+   "hora": 0,
+   "precio_medio": 71.87
+  },
+  {
+   "anio": "2026",
+   "estacion": "Primavera",
+   "hora": 1,
+   "precio_medio": 64.69
+  },
+  {
+   "anio": "2026",
+   "estacion": "Primavera",
+   "hora": 2,
+   "precio_medio": 60.52
+  },
+  {
+   "anio": "2026",
+   "estacion": "Primavera",
+   "hora": 3,
+   "precio_medio": 56.56
+  },
+  {
+   "anio": "2026",
+   "estacion": "Primavera",
+   "hora": 4,
+   "precio_medio": 55.8
+  },
+  {
+   "anio": "2026",
+   "estacion": "Primavera",
+   "hora": 5,
+   "precio_medio": 59.1
+  },
+  {
+   "anio": "2026",
+   "estacion": "Primavera",
+   "hora": 6,
+   "precio_medio": 66.62
+  },
+  {
+   "anio": "2026",
+   "estacion": "Primavera",
+   "hora": 7,
+   "precio_medio": 75.64
+  },
+  {
+   "anio": "2026",
+   "estacion": "Primavera",
+   "hora": 8,
+   "precio_medio": 61.29
+  },
+  {
+   "anio": "2026",
+   "estacion": "Primavera",
+   "hora": 9,
+   "precio_medio": 33.38
+  },
+  {
+   "anio": "2026",
+   "estacion": "Primavera",
+   "hora": 10,
+   "precio_medio": 13.89
+  },
+  {
+   "anio": "2026",
+   "estacion": "Primavera",
+   "hora": 11,
+   "precio_medio": 6.54
+  },
+  {
+   "anio": "2026",
+   "estacion": "Primavera",
+   "hora": 12,
+   "precio_medio": 4.36
+  },
+  {
+   "anio": "2026",
+   "estacion": "Primavera",
+   "hora": 13,
+   "precio_medio": 3.56
+  },
+  {
+   "anio": "2026",
+   "estacion": "Primavera",
+   "hora": 14,
+   "precio_medio": 3.68
+  },
+  {
+   "anio": "2026",
+   "estacion": "Primavera",
+   "hora": 15,
+   "precio_medio": 4.1
+  },
+  {
+   "anio": "2026",
+   "estacion": "Primavera",
+   "hora": 16,
+   "precio_medio": 5.4
+  },
+  {
+   "anio": "2026",
+   "estacion": "Primavera",
+   "hora": 17,
+   "precio_medio": 10.92
+  },
+  {
+   "anio": "2026",
+   "estacion": "Primavera",
+   "hora": 18,
+   "precio_medio": 28.21
+  },
+  {
+   "anio": "2026",
+   "estacion": "Primavera",
+   "hora": 19,
+   "precio_medio": 63.94
+  },
+  {
+   "anio": "2026",
+   "estacion": "Primavera",
+   "hora": 20,
+   "precio_medio": 91.79
+  },
+  {
+   "anio": "2026",
+   "estacion": "Primavera",
+   "hora": 21,
+   "precio_medio": 99.25
+  },
+  {
+   "anio": "2026",
+   "estacion": "Primavera",
+   "hora": 22,
+   "precio_medio": 90.26
+  },
+  {
+   "anio": "2026",
+   "estacion": "Primavera",
+   "hora": 23,
+   "precio_medio": 77.28
+  },
+  {
+   "anio": "2026",
+   "estacion": "Verano",
+   "hora": 0,
+   "precio_medio": 148.72
+  },
+  {
+   "anio": "2026",
+   "estacion": "Verano",
+   "hora": 1,
+   "precio_medio": 142.38
+  },
+  {
+   "anio": "2026",
+   "estacion": "Verano",
+   "hora": 2,
+   "precio_medio": 139.17
+  },
+  {
+   "anio": "2026",
+   "estacion": "Verano",
+   "hora": 3,
+   "precio_medio": 136.32
+  },
+  {
+   "anio": "2026",
+   "estacion": "Verano",
+   "hora": 4,
+   "precio_medio": 134.79
+  },
+  {
+   "anio": "2026",
+   "estacion": "Verano",
+   "hora": 5,
+   "precio_medio": 136.43
+  },
+  {
+   "anio": "2026",
+   "estacion": "Verano",
+   "hora": 6,
+   "precio_medio": 143.76
+  },
+  {
+   "anio": "2026",
+   "estacion": "Verano",
+   "hora": 7,
+   "precio_medio": 144.83
+  },
+  {
+   "anio": "2026",
+   "estacion": "Verano",
+   "hora": 8,
+   "precio_medio": 120.82
+  },
+  {
+   "anio": "2026",
+   "estacion": "Verano",
+   "hora": 9,
+   "precio_medio": 78.17
+  },
+  {
+   "anio": "2026",
+   "estacion": "Verano",
+   "hora": 10,
+   "precio_medio": 45.04
+  },
+  {
+   "anio": "2026",
+   "estacion": "Verano",
+   "hora": 11,
+   "precio_medio": 27.57
+  },
+  {
+   "anio": "2026",
+   "estacion": "Verano",
+   "hora": 12,
+   "precio_medio": 20.92
+  },
+  {
+   "anio": "2026",
+   "estacion": "Verano",
+   "hora": 13,
+   "precio_medio": 18.81
+  },
+  {
+   "anio": "2026",
+   "estacion": "Verano",
+   "hora": 14,
+   "precio_medio": 21.1
+  },
+  {
+   "anio": "2026",
+   "estacion": "Verano",
+   "hora": 15,
+   "precio_medio": 21.3
+  },
+  {
+   "anio": "2026",
+   "estacion": "Verano",
+   "hora": 16,
+   "precio_medio": 26.43
+  },
+  {
+   "anio": "2026",
+   "estacion": "Verano",
+   "hora": 17,
+   "precio_medio": 40.71
+  },
+  {
+   "anio": "2026",
+   "estacion": "Verano",
+   "hora": 18,
+   "precio_medio": 61.46
+  },
+  {
+   "anio": "2026",
+   "estacion": "Verano",
+   "hora": 19,
+   "precio_medio": 103.69
+  },
+  {
+   "anio": "2026",
+   "estacion": "Verano",
+   "hora": 20,
+   "precio_medio": 145.84
+  },
+  {
+   "anio": "2026",
+   "estacion": "Verano",
+   "hora": 21,
+   "precio_medio": 170.79
+  },
+  {
+   "anio": "2026",
+   "estacion": "Verano",
+   "hora": 22,
+   "precio_medio": 165.75
+  },
+  {
+   "anio": "2026",
+   "estacion": "Verano",
+   "hora": 23,
+   "precio_medio": 153.16
+  }
+ ],
+ "relaciones": {
+  "2023": {
+   "gas": 0.227,
+   "renovable": -0.735,
+   "dias": 365
+  },
+  "2024": {
+   "gas": 0.645,
+   "renovable": -0.856,
+   "dias": 366
+  },
+  "2025": {
+   "gas": 0.158,
+   "renovable": -0.723,
+   "dias": 365
+  },
+  "2026": {
+   "gas": 0.721,
+   "renovable": -0.833,
+   "dias": 355
+  }
+ },
+ "precio_por_renovable": [
+  {
+   "renovable_pct": 37.56,
+   "precio_medio": 128.82,
+   "dias": 182
+  },
+  {
+   "renovable_pct": 44.89,
+   "precio_medio": 113.33,
+   "dias": 181
+  },
+  {
+   "renovable_pct": 49.37,
+   "precio_medio": 98.88,
+   "dias": 181
+  },
+  {
+   "renovable_pct": 52.46,
+   "precio_medio": 85.95,
+   "dias": 182
+  },
+  {
+   "renovable_pct": 55.1,
+   "precio_medio": 73.47,
+   "dias": 182
+  },
+  {
+   "renovable_pct": 57.71,
+   "precio_medio": 58.34,
+   "dias": 180
+  },
+  {
+   "renovable_pct": 61.2,
+   "precio_medio": 44.7,
+   "dias": 182
+  },
+  {
+   "renovable_pct": 66.27,
+   "precio_medio": 20.12,
+   "dias": 181
+  }
+ ],
+ "dias_destacados": {
+  "mas_caro": {
+   "fecha": "2026-11-04",
+   "precio_medio": 246.01
+  },
+  "mas_barato": {
+   "fecha": "2026-03-29",
+   "precio_medio": 0.18
+  },
+  "mas_horas_cero": {
+   "fecha": "2024-03-10",
+   "horas_cero": 19
+  }
+ },
+ "hora_mas_barata_primavera": 13,
+ "rango": {
+  "desde": "2023-01-01",
+  "hasta": "2026-12-23"
+ },
+ "estrategias": {
+  "dias": 354,
+  "horas_bloque": 4,
+  "consumo_eur_mwh": {
+   "fijo": 58.84,
+   "hoy": 39.46,
+   "radar": 37.48,
+   "perfecta": 36.24
+  },
+  "ahorro_anual_eur_por_mw": {
+   "hoy": 28286,
+   "radar": 31177,
+   "perfecta": 32989
+  },
+  "captura_consumo": {
+   "hoy": 0.8574,
+   "radar": 0.9451
+  },
+  "bateria_margen_eur": {
+   "hoy": 131200,
+   "radar": 135860,
+   "perfecta": 138780
+  },
+  "captura_bateria": {
+   "hoy": 0.9454,
+   "radar": 0.979
+  },
+  "acierto_hora_bloque": 0.4859,
+  "acierto_hora_bloque_hoy": 0.4774
+ },
+ "generado_en": "2026-12-22T17:24:42+00:00"
+}
