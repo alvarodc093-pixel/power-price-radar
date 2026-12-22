@@ -1,0 +1,63 @@
+# Previsión diaria: cada mañana, antes de que cierre la subasta de OMIE
+# (12:00 en Madrid), calcula la curva de mañana con app/data/modelo.json y la
+# publica en la rama `prevision` junto con el historial de previsiones
+# puntuadas. La app lee esa rama, así que main no recibe un commit al día.
+name: Previsión diaria
+
+on:
+  schedule:
+    - cron: "15 8 * * *" # 09:15 en invierno y 10:15 en verano (Madrid)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prevision-diaria
+  cancel-in-progress: false
+
+jobs:
+  prevision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      # Los ficheros diarios de OMIE ya casados no cambian.
+      - name: Caché de descargas
+        uses: actions/cache@v4
+        with:
+          path: data/raw/cache
+          key: prevision-${{ github.run_id }}
+          restore-keys: prevision-
+
+      - name: Rama de datos
+        run: |
+          if git fetch origin prevision; then
+            git worktree add -B prevision salida origin/prevision
+          else
+            git worktree add --detach salida
+            git -C salida checkout --orphan prevision
+            git -C salida rm -rfq .
+          fi
+
+      - name: Previsión de mañana
+        env:
+          CONTACTO_USER_AGENT: ${{ vars.CONTACTO_USER_AGENT }}
+        run: python -m radar.prevision --carpeta salida
+
+      - name: Publicar en la rama prevision
+        working-directory: salida
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prevision.json historial.csv
+          git diff --cached --quiet && exit 0
+          git commit -m "data: previsión del $(jq -r .fecha prevision.json)"
+          git push origin prevision
