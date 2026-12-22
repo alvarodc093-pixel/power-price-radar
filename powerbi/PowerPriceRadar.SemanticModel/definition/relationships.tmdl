@@ -1,0 +1,23 @@
+relationship 7c03592b-3276-5523-b397-7b2f4054c28c
+	fromColumn: precios_horarios.fecha
+	toColumn: calendario.fecha
+
+relationship 3d129586-0aef-5b60-bb49-7f15c6ac7da0
+	fromColumn: precios_horarios.hora
+	toColumn: horas.hora
+
+relationship 321926f3-022a-5702-a4e3-e481f09beff5
+	fromColumn: dias.fecha
+	toColumn: calendario.fecha
+
+relationship d3a764cf-e5b2-567e-9cd9-79121d352d14
+	fromColumn: predicciones.fecha
+	toColumn: calendario.fecha
+
+relationship 9afd0fb3-792e-5fd7-a992-77f311e1e20d
+	fromColumn: predicciones.hora
+	toColumn: horas.hora
+
+relationship a5cbd408-1ad2-5923-9ae3-d2af81f24a87
+	fromColumn: estrategias.fecha
+	toColumn: calendario.fecha

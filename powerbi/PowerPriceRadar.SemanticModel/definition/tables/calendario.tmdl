@@ -1,0 +1,71 @@
+table calendario
+	dataCategory: Time
+	lineageTag: 5cfc381d-4623-51cb-9988-a912ab9f63f4
+
+	column fecha
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: a1d37b44-7176-5eff-9d13-1428c1853695
+		summarizeBy: none
+		sourceColumn: fecha
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 43114fef-a916-522b-9f31-2f35f910b51a
+		summarizeBy: none
+		sourceColumn: anio
+
+	column mes
+		dataType: string
+		lineageTag: e84a9e2a-e58c-5698-a094-9efd64356b9f
+		summarizeBy: none
+		sourceColumn: mes
+
+	column trimestre
+		dataType: string
+		lineageTag: 5811cd40-1d1c-507a-b2d6-a0da8a270d43
+		summarizeBy: none
+		sourceColumn: trimestre
+
+	column estacion
+		dataType: string
+		lineageTag: dedea9ec-5f0a-5ac3-b05c-2ac05728504f
+		summarizeBy: none
+		sourceColumn: estacion
+
+	column dia_semana
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 929bd16b-f23a-57ff-80d8-dceeb0df72c3
+		summarizeBy: none
+		sourceColumn: dia_semana
+
+	column nombre_dia
+		dataType: string
+		lineageTag: c6165ef4-bd11-5dcc-9cd0-113301d3fc0a
+		summarizeBy: none
+		sourceColumn: nombre_dia
+		sortByColumn: dia_semana
+
+	column festivo
+		dataType: string
+		lineageTag: 29d5bfd3-b0ff-5d32-905f-d83d5d575ab7
+		summarizeBy: none
+		sourceColumn: festivo
+
+	partition calendario = m
+		mode: import
+		source =
+				let
+				    Ruta = OrigenDatos & "calendario.csv",
+				    Contenido = if Text.StartsWith(Ruta, "http") then Web.Contents(Ruta) else File.Contents(Ruta),
+				    Origen = Csv.Document(Contenido, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"fecha", type date}, {"anio", Int64.Type}, {"mes", type text}, {"trimestre", type text}, {"estacion", type text}, {"dia_semana", Int64.Type}, {"nombre_dia", type text}, {"festivo", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

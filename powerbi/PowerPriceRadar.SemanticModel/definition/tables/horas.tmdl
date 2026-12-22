@@ -1,0 +1,36 @@
+table horas
+	lineageTag: 956d81bb-0bac-5c50-963c-744e8268e7ce
+
+	column hora
+		dataType: int64
+		formatString: 0
+		lineageTag: 149b32f0-fcec-5860-94b1-fad38f207695
+		summarizeBy: none
+		sourceColumn: hora
+
+	column etiqueta
+		dataType: string
+		lineageTag: 19f08439-6e51-55fa-8b65-9cdffbc5f32b
+		summarizeBy: none
+		sourceColumn: etiqueta
+		sortByColumn: hora
+
+	column franja
+		dataType: string
+		lineageTag: ba10aa66-8453-57e1-9cf2-e79cf4d21d0d
+		summarizeBy: none
+		sourceColumn: franja
+
+	partition horas = m
+		mode: import
+		source =
+				let
+				    Ruta = OrigenDatos & "horas.csv",
+				    Contenido = if Text.StartsWith(Ruta, "http") then Web.Contents(Ruta) else File.Contents(Ruta),
+				    Origen = Csv.Document(Contenido, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"hora", Int64.Type}, {"etiqueta", type text}, {"franja", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

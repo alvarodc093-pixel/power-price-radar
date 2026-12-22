@@ -1,0 +1,114 @@
+table estrategias
+	lineageTag: 381453bd-5a06-58b9-82dc-f7e568913b54
+
+	/// Lo que se ahorra por MWh al mover un consumo de 4 h con la previsión.
+	measure 'Ahorro por MWh con el modelo' = AVERAGE(estrategias[consumo_fijo]) - AVERAGE(estrategias[consumo_radar])
+		formatString: #,0.00 €
+		lineageTag: d41dd9ad-8c7d-5c32-ab20-6e0b305ebe73
+
+	/// Parte del ahorro máximo (con previsión perfecta) que consigue el modelo.
+	measure 'Ahorro capturado' = DIVIDE(AVERAGE(estrategias[consumo_fijo]) - AVERAGE(estrategias[consumo_radar]), AVERAGE(estrategias[consumo_fijo]) - AVERAGE(estrategias[consumo_perfecta]))
+		formatString: 0 %
+		lineageTag: 21d575d4-3585-59cb-a513-aaad7621c116
+
+	/// Margen de una batería de 1 MW y 4 MWh que opera con la previsión.
+	measure 'Margen de la batería' = SUM(estrategias[bateria_radar])
+		formatString: #,0 €
+		lineageTag: dca4910a-72df-5486-a05c-74675225d9ce
+
+	/// Parte del margen máximo de la batería que consigue el modelo.
+	measure 'Margen capturado' = DIVIDE(SUM(estrategias[bateria_radar]), SUM(estrategias[bateria_perfecta]))
+		formatString: 0 %
+		lineageTag: c4ea05d1-119b-5f8a-a3f5-e0e3d5a66049
+
+	column fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		isHidden
+		lineageTag: 5f267580-e8ff-5a8c-a8b4-4386c7366997
+		summarizeBy: none
+		sourceColumn: fecha
+
+	column consumo_fijo
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c0e3dab9-b4d7-5b4e-b9ab-b4ff294a7d6b
+		summarizeBy: none
+		sourceColumn: consumo_fijo
+
+	column consumo_radar
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d151c9ce-748b-5fa0-9035-762f3f7be771
+		summarizeBy: none
+		sourceColumn: consumo_radar
+
+	column hora_radar
+		dataType: int64
+		formatString: 0
+		lineageTag: d0c4bf5d-b9cb-51f3-a357-f45c17254b83
+		summarizeBy: none
+		sourceColumn: hora_radar
+
+	column bateria_radar
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 57f3585d-55f8-506c-8947-c2aeb71569b7
+		summarizeBy: none
+		sourceColumn: bateria_radar
+
+	column consumo_hoy
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8ab32f10-218e-5890-b6da-a47ddb5a8be5
+		summarizeBy: none
+		sourceColumn: consumo_hoy
+
+	column hora_hoy
+		dataType: int64
+		formatString: 0
+		lineageTag: 1902f64b-af2a-50e8-b7a7-215e7c047b78
+		summarizeBy: none
+		sourceColumn: hora_hoy
+
+	column bateria_hoy
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a42b2e39-383c-529b-ad99-1a6154aefe25
+		summarizeBy: none
+		sourceColumn: bateria_hoy
+
+	column consumo_perfecta
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 147934ad-42f3-5b3e-9130-af2188f6eae6
+		summarizeBy: none
+		sourceColumn: consumo_perfecta
+
+	column hora_perfecta
+		dataType: int64
+		formatString: 0
+		lineageTag: 63124b41-83e7-54f8-beed-fd5cdf8e5684
+		summarizeBy: none
+		sourceColumn: hora_perfecta
+
+	column bateria_perfecta
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ed89c426-503d-5b35-8309-82cdcf388fe9
+		summarizeBy: none
+		sourceColumn: bateria_perfecta
+
+	partition estrategias = m
+		mode: import
+		source =
+				let
+				    Ruta = OrigenDatos & "estrategias.csv",
+				    Contenido = if Text.StartsWith(Ruta, "http") then Web.Contents(Ruta) else File.Contents(Ruta),
+				    Origen = Csv.Document(Contenido, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"fecha", type date}, {"consumo_fijo", type number}, {"consumo_radar", type number}, {"hora_radar", Int64.Type}, {"bateria_radar", type number}, {"consumo_hoy", type number}, {"hora_hoy", Int64.Type}, {"bateria_hoy", type number}, {"consumo_perfecta", type number}, {"hora_perfecta", Int64.Type}, {"bateria_perfecta", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

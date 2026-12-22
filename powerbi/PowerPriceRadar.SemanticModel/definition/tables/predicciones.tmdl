@@ -1,0 +1,118 @@
+table predicciones
+	lineageTag: f982c862-c7b7-5e0d-a6f6-de94143e4417
+
+	/// Error absoluto medio por hora de la previsión del día anterior.
+	measure 'MAE del modelo' = AVERAGEX(predicciones, ABS(predicciones[prediccion] - predicciones[precio]))
+		formatString: #,0.00 €
+		lineageTag: c78a5904-ab8f-5570-8783-2a46de9d3ce1
+
+	/// Error si se supone que mañana el precio será el de hoy.
+	measure 'MAE igual que hoy' = AVERAGE(predicciones[error_abs_hoy])
+		formatString: #,0.00 €
+		lineageTag: d0fc0bb4-45eb-5bf3-b17b-e9166b6a451a
+
+	/// Cuánto error quita el modelo frente a copiar el precio de hoy.
+	measure 'Reducción del error' = 1 - DIVIDE([MAE del modelo], [MAE igual que hoy])
+		formatString: 0.0 %
+		lineageTag: 24f6a4f2-1a88-5421-8ccb-0ec13bfd11b6
+
+	/// Horas cuyo precio real cayó dentro del margen del 90 %.
+	measure 'Cobertura del 90 %' = AVERAGE(predicciones[dentro_rango])
+		formatString: 0.0 %
+		lineageTag: 9e001dbe-9058-5ac6-9912-115957207be2
+
+	/// Media de la previsión.
+	measure 'Precio previsto' = AVERAGE(predicciones[prediccion])
+		formatString: #,0.00 €
+		lineageTag: ba32055f-00c7-5c80-a7dd-18aba606f986
+
+	/// Media del precio que casó OMIE.
+	measure 'Precio real' = AVERAGE(predicciones[precio])
+		formatString: #,0.00 €
+		lineageTag: f5ae3aef-4531-5915-9204-cb9d150391ba
+
+	column fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		isHidden
+		lineageTag: e76af607-ff7f-50fd-857e-a9442bb8cdd7
+		summarizeBy: none
+		sourceColumn: fecha
+
+	column hora
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 51f9402d-d281-51b4-a339-56a850a16933
+		summarizeBy: none
+		sourceColumn: hora
+
+	column precio
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c0dd3580-48d2-5d12-9a60-b595fe21bce1
+		summarizeBy: none
+		sourceColumn: precio
+
+	column prediccion
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a0e7ecad-2080-5b7f-844b-aa7f221eeb55
+		summarizeBy: none
+		sourceColumn: prediccion
+
+	column inferior
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 608e6907-311e-5ac0-b167-903595499b40
+		summarizeBy: none
+		sourceColumn: inferior
+
+	column superior
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7b3d2265-f215-56f8-a9a8-57be4eda478e
+		summarizeBy: none
+		sourceColumn: superior
+
+	column igual_que_hoy
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ffa26cb5-5e12-59c1-9976-b928d06b4613
+		summarizeBy: none
+		sourceColumn: igual_que_hoy
+
+	column error_abs
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 343577ed-4edb-5045-9426-c8dfa3f225ff
+		summarizeBy: none
+		sourceColumn: error_abs
+
+	column error_abs_hoy
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4d0ca8bf-b14d-56ba-9331-851adcd5a265
+		summarizeBy: none
+		sourceColumn: error_abs_hoy
+
+	column dentro_rango
+		dataType: int64
+		formatString: 0
+		lineageTag: e56b94d3-6b44-5179-a7d0-52adfa10b6ad
+		summarizeBy: none
+		sourceColumn: dentro_rango
+
+	partition predicciones = m
+		mode: import
+		source =
+				let
+				    Ruta = OrigenDatos & "predicciones.csv",
+				    Contenido = if Text.StartsWith(Ruta, "http") then Web.Contents(Ruta) else File.Contents(Ruta),
+				    Origen = Csv.Document(Contenido, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"fecha", type date}, {"hora", Int64.Type}, {"precio", type number}, {"prediccion", type number}, {"inferior", type number}, {"superior", type number}, {"igual_que_hoy", type number}, {"error_abs", type number}, {"error_abs_hoy", type number}, {"dentro_rango", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

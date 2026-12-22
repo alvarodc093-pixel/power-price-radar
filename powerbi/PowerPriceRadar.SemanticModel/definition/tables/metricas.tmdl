@@ -1,0 +1,54 @@
+table metricas
+	lineageTag: a313cf69-f0d7-5634-8866-468a4c1114ef
+
+	/// Error absoluto medio de cada candidato en 2026.
+	measure 'MAE en test' = AVERAGE(metricas[mae])
+		formatString: #,0.00 €
+		lineageTag: 18b79902-816b-5112-ae75-86297f1d6c3c
+
+	column modelo
+		dataType: string
+		lineageTag: dfa65042-a74e-5800-a59c-8c4eda2a5121
+		summarizeBy: none
+		sourceColumn: modelo
+
+	column elegido
+		dataType: string
+		lineageTag: f01f0ea4-2573-59b4-b9fb-bab123c2520f
+		summarizeBy: none
+		sourceColumn: elegido
+
+	column mae
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7e04482f-c558-5394-a2ef-0a6d853e75bd
+		summarizeBy: none
+		sourceColumn: mae
+
+	column rmse
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1114ee0d-5526-5cd1-9bf2-f789e825365d
+		summarizeBy: none
+		sourceColumn: rmse
+
+	column cv_mae
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 838a0d51-6ae8-5794-97f3-7e8a408368c4
+		summarizeBy: none
+		sourceColumn: cv_mae
+
+	partition metricas = m
+		mode: import
+		source =
+				let
+				    Ruta = OrigenDatos & "metricas.csv",
+				    Contenido = if Text.StartsWith(Ruta, "http") then Web.Contents(Ruta) else File.Contents(Ruta),
+				    Origen = Csv.Document(Contenido, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"modelo", type text}, {"elegido", type text}, {"mae", type number}, {"rmse", type number}, {"cv_mae", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

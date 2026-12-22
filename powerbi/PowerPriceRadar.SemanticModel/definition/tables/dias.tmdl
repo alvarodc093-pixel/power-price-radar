@@ -1,0 +1,137 @@
+table dias
+	lineageTag: d615e835-7e1b-5d6f-86fd-f7fbb5c327b9
+
+	/// Precio de referencia medio del gas en MIBGAS (€/MWh).
+	measure 'Gas medio' = AVERAGE(dias[precio_gas])
+		formatString: #,0.00 €
+		lineageTag: 1ed47d42-dedd-5c5d-85a1-38f28299ee7b
+
+	/// Hidráulica, eólica y solar sobre la generación total.
+	measure '% renovable' = AVERAGE(dias[renovable_pct]) / 100
+		formatString: 0.0 %
+		lineageTag: 9cf1af5b-fb50-530b-8539-6b0afa286a61
+
+	/// Diferencia media entre la hora más cara y la más barata del día.
+	measure 'Diferencial diario medio' = AVERAGEX(dias, dias[precio_max] - dias[precio_min])
+		formatString: #,0.00 €
+		lineageTag: e61c462f-a4bc-54fe-84af-58fb0177572c
+
+	column fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		isHidden
+		lineageTag: 2a383c56-d505-5dfb-a65d-8318593d1953
+		summarizeBy: none
+		sourceColumn: fecha
+
+	column precio_medio
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 489059fc-b1a1-55ab-b90f-c2844ff1db78
+		summarizeBy: none
+		sourceColumn: precio_medio
+
+	column precio_min
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 11308c2d-627b-5e55-b025-47382190868e
+		summarizeBy: none
+		sourceColumn: precio_min
+
+	column precio_max
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 66b223a0-1dcf-51d3-9c54-b25a523ba6d2
+		summarizeBy: none
+		sourceColumn: precio_max
+
+	column horas_cero
+		dataType: int64
+		formatString: 0
+		lineageTag: a94e4124-3094-5d7d-9437-b9366180f425
+		summarizeBy: none
+		sourceColumn: horas_cero
+
+	column horas_negativas
+		dataType: int64
+		formatString: 0
+		lineageTag: a571a024-54cf-5c6e-af32-f5fc4e986b94
+		summarizeBy: none
+		sourceColumn: horas_negativas
+
+	column precio_medio_pt
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2b27e121-41fa-5c29-ad6a-04327b38ec39
+		summarizeBy: none
+		sourceColumn: precio_medio_pt
+
+	column demanda_gwh
+		dataType: double
+		formatString: #,0
+		lineageTag: 4a6f0efe-48dd-5ffc-8f03-381ef0eafa76
+		summarizeBy: none
+		sourceColumn: demanda_gwh
+
+	column nuclear_gwh
+		dataType: double
+		formatString: #,0
+		lineageTag: 163c78b8-81c9-5111-87f4-c25e238fbfb7
+		summarizeBy: none
+		sourceColumn: nuclear_gwh
+
+	column hidraulica_gwh
+		dataType: double
+		formatString: #,0
+		lineageTag: e50b75e6-d0f5-5b4b-80c9-ac9c9a3cc0c0
+		summarizeBy: none
+		sourceColumn: hidraulica_gwh
+
+	column eolica_gwh
+		dataType: double
+		formatString: #,0
+		lineageTag: 5b24efb7-ce80-5d11-a1b9-e1959d45eddf
+		summarizeBy: none
+		sourceColumn: eolica_gwh
+
+	column solar_fv_gwh
+		dataType: double
+		formatString: #,0
+		lineageTag: 8954e77f-c445-53cb-be9f-8ea434279464
+		summarizeBy: none
+		sourceColumn: solar_fv_gwh
+
+	column ciclo_combinado_gwh
+		dataType: double
+		formatString: #,0
+		lineageTag: 5bccc193-a1b5-5c39-9af5-c5cea4b23502
+		summarizeBy: none
+		sourceColumn: ciclo_combinado_gwh
+
+	column renovable_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: e6b1be9c-995c-5bb0-bdbb-3d0c5283df68
+		summarizeBy: none
+		sourceColumn: renovable_pct
+
+	column precio_gas
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8b43aa98-b9ad-58c1-b761-4171557b40dc
+		summarizeBy: none
+		sourceColumn: precio_gas
+
+	partition dias = m
+		mode: import
+		source =
+				let
+				    Ruta = OrigenDatos & "dias.csv",
+				    Contenido = if Text.StartsWith(Ruta, "http") then Web.Contents(Ruta) else File.Contents(Ruta),
+				    Origen = Csv.Document(Contenido, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"fecha", type date}, {"precio_medio", type number}, {"precio_min", type number}, {"precio_max", type number}, {"horas_cero", Int64.Type}, {"horas_negativas", Int64.Type}, {"precio_medio_pt", type number}, {"demanda_gwh", type number}, {"nuclear_gwh", type number}, {"hidraulica_gwh", type number}, {"eolica_gwh", type number}, {"solar_fv_gwh", type number}, {"ciclo_combinado_gwh", type number}, {"renovable_pct", type number}, {"precio_gas", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

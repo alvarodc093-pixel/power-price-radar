@@ -1,0 +1,4 @@
+expression OrigenDatos = "https://raw.githubusercontent.com/alvarodc093-pixel/power-price-radar/main/powerbi/datos/" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 8779f658-4b69-536c-a13b-1352844000cc
+
+	annotation PBI_ResultType = Text

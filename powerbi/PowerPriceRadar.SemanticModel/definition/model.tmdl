@@ -1,0 +1,17 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-ES
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table calendario
+ref table horas
+ref table precios_horarios
+ref table dias
+ref table predicciones
+ref table metricas
+ref table estrategias

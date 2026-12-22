@@ -1,0 +1,94 @@
+table precios_horarios
+	lineageTag: 86b83365-36ed-5317-990c-f5ecd0ef7346
+
+	/// Precio medio del mercado diario en España (€/MWh).
+	measure 'Precio medio' = AVERAGE(precios_horarios[precio_es])
+		formatString: #,0.00 €
+		lineageTag: 818f4bf2-89b8-580b-84fb-9f535a527737
+
+	/// Horas en las que el precio casó a 0 €/MWh o por debajo.
+	measure 'Horas a cero o menos' = CALCULATE(COUNTROWS(precios_horarios), precios_horarios[precio_es] <= 0)
+		formatString: #,0
+		lineageTag: b92cb4e7-b5d7-58b0-94cb-1e6f24342c37
+
+	/// Parte de las horas con precio cero o negativo.
+	measure '% horas a cero' = DIVIDE([Horas a cero o menos], COUNTROWS(precios_horarios))
+		formatString: 0.0 %
+		lineageTag: b0fd4075-ba4b-56d2-9d74-6db51a4c8d73
+
+	/// Precio medio de España menos el de Portugal: casi siempre cero.
+	measure 'Diferencia con Portugal' = AVERAGE(precios_horarios[precio_es]) - AVERAGE(precios_horarios[precio_pt])
+		formatString: #,0.00 €
+		lineageTag: 051522b8-6057-5aab-8ca0-ef7565de020d
+
+	column fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		isHidden
+		lineageTag: bfa8553c-d76e-5b14-9c17-237da84960a9
+		summarizeBy: none
+		sourceColumn: fecha
+
+	column hora
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 5301528d-a92a-56a5-b66e-7de829329dcd
+		summarizeBy: none
+		sourceColumn: hora
+
+	column precio_es
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bc865bb6-e184-50e7-929d-21519742e17d
+		summarizeBy: none
+		sourceColumn: precio_es
+
+	column precio_pt
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9d440988-bde4-5a8f-8b0b-762cbd70de85
+		summarizeBy: none
+		sourceColumn: precio_pt
+
+	column demanda
+		dataType: double
+		formatString: #,0
+		lineageTag: e12198f7-a968-52c0-adbf-1fd7c69ce0ce
+		summarizeBy: none
+		sourceColumn: demanda
+
+	column viento
+		dataType: double
+		formatString: 0.0
+		lineageTag: c8d9be61-df88-5f2d-83a5-de7cc857189d
+		summarizeBy: none
+		sourceColumn: viento
+
+	column radiacion
+		dataType: double
+		formatString: #,0
+		lineageTag: 2f7481b2-9f3b-51b4-b6bd-e6b454f34c16
+		summarizeBy: none
+		sourceColumn: radiacion
+
+	column temperatura
+		dataType: double
+		formatString: 0.0
+		lineageTag: b66ecf91-d629-53f6-b7b0-61ec1c888e2e
+		summarizeBy: none
+		sourceColumn: temperatura
+
+	partition precios_horarios = m
+		mode: import
+		source =
+				let
+				    Ruta = OrigenDatos & "precios_horarios.csv",
+				    Contenido = if Text.StartsWith(Ruta, "http") then Web.Contents(Ruta) else File.Contents(Ruta),
+				    Origen = Csv.Document(Contenido, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"fecha", type date}, {"hora", Int64.Type}, {"precio_es", type number}, {"precio_pt", type number}, {"demanda", type number}, {"viento", type number}, {"radiacion", type number}, {"temperatura", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
