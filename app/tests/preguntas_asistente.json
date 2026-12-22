@@ -1,7 +1,11 @@
 [
   {
     "pregunta": "¿Cuánto reduce el error el modelo frente a suponer que mañana será igual que hoy?",
-    "fuentes": ["README · 4. Ciencia de datos", "README · English summary", "Notebook 03_modelo · 2"],
+    "fuentes": [
+      "README · 4. Ciencia de datos",
+      "README · English summary",
+      "Notebook 03_modelo · 2"
+    ],
     "contiene": ["25 %", "25%", "17,5", "17,48"]
   },
   {
@@ -26,7 +30,11 @@
   },
   {
     "pregunta": "¿Cuántas horas a precio cero o negativo hubo en 2026?",
-    "fuentes": ["README · 3. Preprocesamiento y EDA", "Notebook 02_eda · P1", "README · 1. Problema"],
+    "fuentes": [
+      "README · 3. Preprocesamiento y EDA",
+      "Notebook 02_eda · P1",
+      "README · 1. Problema"
+    ],
     "contiene": ["1.000", "1000"]
   },
   {
@@ -102,25 +110,41 @@
   },
   {
     "pregunta": "¿A qué hora conviene poner la lavadora o cargar el coche eléctrico?",
-    "fuentes": ["Notebook 02_eda · P2", "README · 3. Preprocesamiento y EDA", "README · 1. Problema"],
+    "fuentes": [
+      "Notebook 02_eda · P2",
+      "README · 3. Preprocesamiento y EDA",
+      "README · 1. Problema"
+    ],
     "contiene": ["13", "mediodía", "centro del día"],
     "reformulada": true
   },
   {
     "pregunta": "¿Los días de mucho aire la luz sale más barata?",
-    "fuentes": ["Notebook 02_eda · P4", "README · 3. Preprocesamiento y EDA", "Notebook 02_eda · P3"],
+    "fuentes": [
+      "Notebook 02_eda · P4",
+      "README · 3. Preprocesamiento y EDA",
+      "Notebook 02_eda · P3"
+    ],
     "contiene": ["viento", "abarata", "renovable"],
     "reformulada": true
   },
   {
     "pregunta": "¿Cuánto dinero se ahorra una fábrica que mueve su consumo con esta previsión?",
-    "fuentes": ["README · ¿Cuánto vale la previsión?", "Notebook 03_modelo · 7", "README · Resumen"],
+    "fuentes": [
+      "README · ¿Cuánto vale la previsión?",
+      "Notebook 03_modelo · 7",
+      "README · Resumen"
+    ],
     "contiene": ["2.900", "95 %", "37,5"],
     "reformulada": true
   },
   {
     "pregunta": "¿Qué información tiene en cuenta para adivinar el precio de mañana?",
-    "fuentes": ["README · 3. Preprocesamiento y EDA", "Notebook 03_modelo · 5", "README · 4. Ciencia de datos"],
+    "fuentes": [
+      "README · 3. Preprocesamiento y EDA",
+      "Notebook 03_modelo · 5",
+      "README · 4. Ciencia de datos"
+    ],
     "contiene": ["precio de hoy", "viento", "radiación"],
     "reformulada": true
   },
@@ -193,7 +217,12 @@
   },
   {
     "pregunta": "¿Se ha encarecido mucho la luz en el último año y por qué?",
-    "fuentes": ["README · 3. Preprocesamiento y EDA", "Notebook 02_eda · P1", "README · Resumen", "Notebook 03_modelo · 3"],
+    "fuentes": [
+      "README · 3. Preprocesamiento y EDA",
+      "Notebook 02_eda · P1",
+      "README · Resumen",
+      "Notebook 03_modelo · 3"
+    ],
     "contiene": ["gas", "97"],
     "reformulada": true,
     "reserva": true
@@ -214,7 +243,12 @@
   },
   {
     "pregunta": "¿Se fía del todo del margen de error que enseña?",
-    "fuentes": ["README · 4. Ciencia de datos", "Notebook 03_modelo · 4", "README · 9. Decisiones", "README · 10. Qué mejoraría"],
+    "fuentes": [
+      "README · 4. Ciencia de datos",
+      "Notebook 03_modelo · 4",
+      "README · 9. Decisiones",
+      "README · 10. Qué mejoraría"
+    ],
     "contiene": ["82 %", "seis meses", "recalibra"],
     "reformulada": true,
     "reserva": true
